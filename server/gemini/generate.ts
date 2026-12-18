@@ -10,6 +10,7 @@ import {
   UpstreamAiError,
 } from '../core/errors';
 import type { GenerateStructuredJsonParams } from '../core/types';
+import { recordGeminiTokenUsage } from '../middleware/security';
 import { getGeminiClient } from './client';
 
 function isTransientUpstreamError(message: string): boolean {
@@ -49,8 +50,15 @@ export async function generateStructuredJson<T>(
       });
 
       const elapsedMs = Date.now() - startedAt;
+      const usage = response.usageMetadata;
+      if (usage) {
+        recordGeminiTokenUsage(usage);
+      }
+      const totalTokens = usage?.totalTokenCount;
       console.log(
-        `[gemini] model=${model} attempt=${attempt + 1} duration=${elapsedMs}ms`
+        `[gemini] model=${model} attempt=${attempt + 1} duration=${elapsedMs}ms${
+          typeof totalTokens === 'number' ? ` tokens=${totalTokens}` : ''
+        }`
       );
 
       const raw = response.text?.trim();

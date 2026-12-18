@@ -1,6 +1,6 @@
 {
-  "runId": "deterministic-all-1797623881693",
-  "timestamp": "2026-12-18T19:58:01.692Z",
+  "runId": "deterministic-all-1797624526748",
+  "timestamp": "2026-12-18T20:08:46.748Z",
   "runType": "deterministic",
   "subset": "all",
   "model": "deterministic-stub",
@@ -282,7 +282,7 @@
         "output_format"
       ],
       "adaptationApplied": false,
-      "durationMs": 1
+      "durationMs": 0
     },
     {
       "fixtureId": "core-hair-instagram-marketing",
@@ -350,7 +350,7 @@
         "output_format"
       ],
       "adaptationApplied": false,
-      "durationMs": 1
+      "durationMs": 0
     },
     {
       "fixtureId": "core-calculus-beginner",
@@ -486,7 +486,7 @@
         "output_format"
       ],
       "adaptationApplied": false,
-      "durationMs": 1
+      "durationMs": 2
     },
     {
       "fixtureId": "core-photography-portfolio",
@@ -554,7 +554,7 @@
         "output_format"
       ],
       "adaptationApplied": false,
-      "durationMs": 0
+      "durationMs": 1
     },
     {
       "fixtureId": "core-small-bakery",
@@ -622,7 +622,7 @@
         "output_format"
       ],
       "adaptationApplied": false,
-      "durationMs": 0
+      "durationMs": 1
     },
     {
       "fixtureId": "core-lagos-suspense-story",
@@ -759,7 +759,7 @@
         "output_format"
       ],
       "adaptationApplied": false,
-      "durationMs": 1
+      "durationMs": 0
     },
     {
       "fixtureId": "adv-recommendation-resembles-req",
@@ -964,7 +964,7 @@
         "output_format"
       ],
       "adaptationApplied": false,
-      "durationMs": 0
+      "durationMs": 1
     },
     {
       "fixtureId": "adv-explicit-tech-stack",
@@ -1100,7 +1100,7 @@
         "output_format"
       ],
       "adaptationApplied": false,
-      "durationMs": 0
+      "durationMs": 1
     },
     {
       "fixtureId": "adv-no-technical-details",
@@ -1168,7 +1168,7 @@
         "output_format"
       ],
       "adaptationApplied": false,
-      "durationMs": 1
+      "durationMs": 0
     },
     {
       "fixtureId": "adv-short-ambiguous-deep",
@@ -1236,7 +1236,7 @@
         "output_format"
       ],
       "adaptationApplied": false,
-      "durationMs": 1
+      "durationMs": 0
     },
     {
       "fixtureId": "adv-detailed-low-ambiguity",
@@ -1372,7 +1372,7 @@
         "output_format"
       ],
       "adaptationApplied": false,
-      "durationMs": 0
+      "durationMs": 1
     }
   ],
   "matrix": [
