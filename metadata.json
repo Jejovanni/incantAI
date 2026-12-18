@@ -1,0 +1,6 @@
+{
+  "name": "INCANT",
+  "description": "The language behind the magic. INCANT translates ordinary human language into precise, structured, professional instructions for AI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

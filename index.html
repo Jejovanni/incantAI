@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>INCANT — The language behind the magic</title>
+    <meta
+      name="description"
+      content="Turn ordinary thoughts into precise, professional instructions that help AI understand exactly what you want."
+    />
+    <meta property="og:title" content="INCANT — The language behind the magic" />
+    <meta
+      property="og:description"
+      content="An intelligent intent-translation layer between humans and AI. Start with a thought. Leave with instructions AI can understand."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23171817'/%3E%3Cpath d='M13.5 6.5C8.5 7.7 5.5 11.4 5.5 16s3 8.3 8 9.5' fill='none' stroke='%23F3F0E8' stroke-width='2.2' stroke-linecap='square'/%3E%3Crect x='15.8' y='5.5' width='2.1' height='21' fill='%23F3F0E8'/%3E%3Crect x='20.2' y='8.5' width='6.5' height='2.1' fill='%23F3F0E8'/%3E%3Crect x='20.2' y='14.95' width='4.8' height='2.1' fill='%23A9B49A'/%3E%3Crect x='20.2' y='21.4' width='6.5' height='2.1' fill='%23F3F0E8'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('incant-theme');
+          if (stored === 'dark') {
+            document.documentElement.classList.add('dark');
+          } else if (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            // Default to Parchment light editorial aesthetic unless user explicitly selects dark
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-parchment text-obsidian dark:bg-obsidian dark:text-parchment antialiased selection:bg-sage/35 selection:text-obsidian dark:selection:text-parchment">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

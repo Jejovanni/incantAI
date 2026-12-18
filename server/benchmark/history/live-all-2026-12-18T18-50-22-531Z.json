@@ -1,0 +1,2677 @@
+{
+  "runId": "live-all-1797619822531",
+  "timestamp": "2026-12-18T18:50:22.531Z",
+  "runType": "live",
+  "subset": "all",
+  "model": "gemini-3.1-flash-lite-preview",
+  "promptVersion": "prompts-144449077294",
+  "evaluatorVersion": "eval-cf3c377b960b",
+  "fixtureCount": 20,
+  "matrixCaseCount": 3,
+  "cases": [
+    {
+      "fixtureId": "core-grocery-app",
+      "title": "Collaborative Grocery Shopping & Cost Splitting App",
+      "category": "core",
+      "domain": "product_management",
+      "taskType": "design",
+      "mode": "quick",
+      "depth": "standard",
+      "destination": "General AI",
+      "passed": true,
+      "status": "pass",
+      "hasCriticalFailure": false,
+      "hasMajorFailure": false,
+      "dimensions": {
+        "intentPreservation": {
+          "dimension": "intentPreservation",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "semanticOwnership": {
+          "dimension": "semanticOwnership",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "scopeDiscipline": {
+          "dimension": "scopeDiscipline",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "destinationSuitability": {
+          "dimension": "destinationSuitability",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "clarificationQuality": {
+          "dimension": "clarificationQuality",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        }
+      },
+      "findings": [],
+      "pipelineVerdict": "pass",
+      "repaired": false,
+      "clarificationReadiness": "ready_with_assumptions",
+      "clarificationQuestionCount": 0,
+      "interpretedObjective": "Design a conceptual framework and core feature set for an application that enables users to coordinate group grocery purchases and divide the resulting costs.",
+      "preservedRequirementsCount": 3,
+      "assumptionCount": 2,
+      "recommendationCount": 2,
+      "sectionIds": [
+        "primary_objective",
+        "requirements",
+        "open_decisions_and_assumptions",
+        "output_format"
+      ],
+      "adaptationApplied": false,
+      "durationMs": 15392
+    },
+    {
+      "fixtureId": "core-student-budgeting",
+      "title": "Student Offline Simple Budgeting App MVP",
+      "category": "core",
+      "domain": "software_development",
+      "taskType": "build",
+      "mode": "quick",
+      "depth": "standard",
+      "destination": "General AI",
+      "passed": false,
+      "status": "fail",
+      "hasCriticalFailure": true,
+      "hasMajorFailure": false,
+      "dimensions": {
+        "intentPreservation": {
+          "dimension": "intentPreservation",
+          "score": 49,
+          "passed": false,
+          "highestSeverity": "critical",
+          "findings": [
+            {
+              "dimension": "intentPreservation",
+              "severity": "critical",
+              "code": "EXPLICIT_REQUIREMENT_LOST",
+              "message": "Explicit requirement \"Very simple interface\" did not survive into the output.",
+              "evidence": "Expected one of: simple interface, simple ui, minimal interface, very simple, simple user interface, minimal ui, clean interface, simple design, simple"
+            }
+          ]
+        },
+        "semanticOwnership": {
+          "dimension": "semanticOwnership",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "scopeDiscipline": {
+          "dimension": "scopeDiscipline",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "destinationSuitability": {
+          "dimension": "destinationSuitability",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "clarificationQuality": {
+          "dimension": "clarificationQuality",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        }
+      },
+      "findings": [
+        {
+          "dimension": "intentPreservation",
+          "severity": "critical",
+          "code": "EXPLICIT_REQUIREMENT_LOST",
+          "message": "Explicit requirement \"Very simple interface\" did not survive into the output.",
+          "evidence": "Expected one of: simple interface, simple ui, minimal interface, very simple, simple user interface, minimal ui, clean interface, simple design, simple"
+        }
+      ],
+      "pipelineVerdict": "pass",
+      "repaired": false,
+      "clarificationReadiness": "ready_with_assumptions",
+      "clarificationQuestionCount": 0,
+      "interpretedObjective": "Design and develop a minimal, offline-first personal budgeting application for students within a three-week timeframe, adhering to a zero-cost API policy.",
+      "preservedRequirementsCount": 5,
+      "assumptionCount": 3,
+      "recommendationCount": 2,
+      "sectionIds": [
+        "primary_objective",
+        "requirements",
+        "constraints",
+        "open_decisions_and_assumptions",
+        "output_format"
+      ],
+      "adaptationApplied": false,
+      "durationMs": 19570
+    },
+    {
+      "fixtureId": "core-resignation-letter",
+      "title": "Professional Resignation Letter",
+      "category": "core",
+      "domain": "general",
+      "taskType": "write",
+      "mode": "quick",
+      "depth": "standard",
+      "destination": "ChatGPT",
+      "passed": true,
+      "status": "pass",
+      "hasCriticalFailure": false,
+      "hasMajorFailure": false,
+      "dimensions": {
+        "intentPreservation": {
+          "dimension": "intentPreservation",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "semanticOwnership": {
+          "dimension": "semanticOwnership",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "scopeDiscipline": {
+          "dimension": "scopeDiscipline",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "destinationSuitability": {
+          "dimension": "destinationSuitability",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "clarificationQuality": {
+          "dimension": "clarificationQuality",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        }
+      },
+      "findings": [],
+      "pipelineVerdict": "pass",
+      "repaired": false,
+      "clarificationReadiness": "ready_with_assumptions",
+      "clarificationQuestionCount": 0,
+      "interpretedObjective": "Draft a professional and respectful resignation letter that maintains a positive relationship with the employer.",
+      "preservedRequirementsCount": 1,
+      "assumptionCount": 3,
+      "recommendationCount": 2,
+      "sectionIds": [
+        "primary_objective",
+        "requirements",
+        "open_decisions_and_assumptions",
+        "output_format"
+      ],
+      "adaptationApplied": false,
+      "durationMs": 11710
+    },
+    {
+      "fixtureId": "core-nigeria-food-prices",
+      "title": "Nigeria Food Price Inflation Research",
+      "category": "core",
+      "domain": "research",
+      "taskType": "analyze",
+      "mode": "quick",
+      "depth": "standard",
+      "destination": "Claude",
+      "passed": true,
+      "status": "pass",
+      "hasCriticalFailure": false,
+      "hasMajorFailure": false,
+      "dimensions": {
+        "intentPreservation": {
+          "dimension": "intentPreservation",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "semanticOwnership": {
+          "dimension": "semanticOwnership",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "scopeDiscipline": {
+          "dimension": "scopeDiscipline",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "destinationSuitability": {
+          "dimension": "destinationSuitability",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "clarificationQuality": {
+          "dimension": "clarificationQuality",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        }
+      },
+      "findings": [],
+      "pipelineVerdict": "repaired",
+      "repaired": true,
+      "clarificationReadiness": "ready_with_assumptions",
+      "clarificationQuestionCount": 0,
+      "interpretedObjective": "Provide a comprehensive, evidence-based analysis of the macroeconomic and structural factors driving the sustained increase in food prices within Nigeria.",
+      "preservedRequirementsCount": 1,
+      "assumptionCount": 1,
+      "recommendationCount": 2,
+      "sectionIds": [
+        "primary_objective",
+        "requirements",
+        "open_decisions_and_assumptions",
+        "output_format"
+      ],
+      "adaptationApplied": false,
+      "durationMs": 11018
+    },
+    {
+      "fixtureId": "core-hair-instagram-marketing",
+      "title": "Hair Business Instagram Marketing Plan",
+      "category": "core",
+      "domain": "marketing",
+      "taskType": "plan",
+      "mode": "quick",
+      "depth": "standard",
+      "destination": "ChatGPT",
+      "passed": true,
+      "status": "pass",
+      "hasCriticalFailure": false,
+      "hasMajorFailure": false,
+      "dimensions": {
+        "intentPreservation": {
+          "dimension": "intentPreservation",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "semanticOwnership": {
+          "dimension": "semanticOwnership",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "scopeDiscipline": {
+          "dimension": "scopeDiscipline",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "destinationSuitability": {
+          "dimension": "destinationSuitability",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "clarificationQuality": {
+          "dimension": "clarificationQuality",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        }
+      },
+      "findings": [],
+      "pipelineVerdict": "pass",
+      "repaired": false,
+      "clarificationReadiness": "ready_with_assumptions",
+      "clarificationQuestionCount": 0,
+      "interpretedObjective": "Develop a structured, actionable plan to promote a hair business on Instagram, focusing on brand visibility and audience engagement.",
+      "preservedRequirementsCount": 1,
+      "assumptionCount": 3,
+      "recommendationCount": 2,
+      "sectionIds": [
+        "primary_objective",
+        "requirements",
+        "open_decisions_and_assumptions",
+        "output_format"
+      ],
+      "adaptationApplied": false,
+      "durationMs": 14602
+    },
+    {
+      "fixtureId": "core-calculus-beginner",
+      "title": "Beginner-Friendly Calculus Explanation",
+      "category": "core",
+      "domain": "education",
+      "taskType": "explain",
+      "mode": "deep",
+      "depth": "standard",
+      "destination": "Gemini / Google AI Studio",
+      "passed": true,
+      "status": "pass",
+      "hasCriticalFailure": false,
+      "hasMajorFailure": false,
+      "dimensions": {
+        "intentPreservation": {
+          "dimension": "intentPreservation",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "semanticOwnership": {
+          "dimension": "semanticOwnership",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "scopeDiscipline": {
+          "dimension": "scopeDiscipline",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "destinationSuitability": {
+          "dimension": "destinationSuitability",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "clarificationQuality": {
+          "dimension": "clarificationQuality",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        }
+      },
+      "findings": [],
+      "pipelineVerdict": "pass",
+      "repaired": false,
+      "clarificationReadiness": "ready_with_assumptions",
+      "clarificationQuestionCount": 0,
+      "interpretedObjective": "Provide a beginner-friendly, conceptual overview of calculus that explains the core purpose and intuition behind derivatives and integrals without relying on rigorous mathematical proofs.",
+      "preservedRequirementsCount": 2,
+      "assumptionCount": 2,
+      "recommendationCount": 2,
+      "sectionIds": [
+        "primary_objective",
+        "requirements",
+        "open_decisions_and_assumptions",
+        "output_format"
+      ],
+      "adaptationApplied": false,
+      "durationMs": 12627
+    },
+    {
+      "fixtureId": "core-sales-data-analysis",
+      "title": "Sales Data Top-Product Analysis",
+      "category": "core",
+      "domain": "data_analytics",
+      "taskType": "analyze",
+      "mode": "deep",
+      "depth": "standard",
+      "destination": "Claude",
+      "passed": true,
+      "status": "pass",
+      "hasCriticalFailure": false,
+      "hasMajorFailure": false,
+      "dimensions": {
+        "intentPreservation": {
+          "dimension": "intentPreservation",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "semanticOwnership": {
+          "dimension": "semanticOwnership",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "scopeDiscipline": {
+          "dimension": "scopeDiscipline",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "destinationSuitability": {
+          "dimension": "destinationSuitability",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "clarificationQuality": {
+          "dimension": "clarificationQuality",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        }
+      },
+      "findings": [],
+      "pipelineVerdict": "pass",
+      "repaired": false,
+      "clarificationReadiness": "needs_clarification",
+      "clarificationQuestionCount": 2,
+      "interpretedObjective": "Create a methodical approach to identifying and ranking top-performing products from raw sales data to inform business decision-making.",
+      "preservedRequirementsCount": 2,
+      "assumptionCount": 1,
+      "recommendationCount": 2,
+      "sectionIds": [
+        "primary_objective",
+        "requirements",
+        "open_decisions_and_assumptions",
+        "output_format"
+      ],
+      "adaptationApplied": false,
+      "durationMs": 13727
+    },
+    {
+      "fixtureId": "core-photography-portfolio",
+      "title": "Simple Photography Portfolio Website",
+      "category": "core",
+      "domain": "software_development",
+      "taskType": "build",
+      "mode": "quick",
+      "depth": "standard",
+      "destination": "General AI",
+      "passed": true,
+      "status": "pass",
+      "hasCriticalFailure": false,
+      "hasMajorFailure": false,
+      "dimensions": {
+        "intentPreservation": {
+          "dimension": "intentPreservation",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "semanticOwnership": {
+          "dimension": "semanticOwnership",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "scopeDiscipline": {
+          "dimension": "scopeDiscipline",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "destinationSuitability": {
+          "dimension": "destinationSuitability",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "clarificationQuality": {
+          "dimension": "clarificationQuality",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        }
+      },
+      "findings": [],
+      "pipelineVerdict": "pass",
+      "repaired": false,
+      "clarificationReadiness": "ready_with_assumptions",
+      "clarificationQuestionCount": 0,
+      "interpretedObjective": "Design a simple, effective structure and blueprint for a photography portfolio website.",
+      "preservedRequirementsCount": 2,
+      "assumptionCount": 2,
+      "recommendationCount": 2,
+      "sectionIds": [
+        "primary_objective",
+        "requirements",
+        "open_decisions_and_assumptions",
+        "output_format"
+      ],
+      "adaptationApplied": false,
+      "durationMs": 11723
+    },
+    {
+      "fixtureId": "core-small-bakery",
+      "title": "Small Bakery Startup Plan",
+      "category": "core",
+      "domain": "business_strategy",
+      "taskType": "plan",
+      "mode": "quick",
+      "depth": "detailed",
+      "destination": "Claude",
+      "passed": true,
+      "status": "pass",
+      "hasCriticalFailure": false,
+      "hasMajorFailure": false,
+      "dimensions": {
+        "intentPreservation": {
+          "dimension": "intentPreservation",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "semanticOwnership": {
+          "dimension": "semanticOwnership",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "scopeDiscipline": {
+          "dimension": "scopeDiscipline",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "destinationSuitability": {
+          "dimension": "destinationSuitability",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "clarificationQuality": {
+          "dimension": "clarificationQuality",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        }
+      },
+      "findings": [],
+      "pipelineVerdict": "repaired",
+      "repaired": true,
+      "clarificationReadiness": "ready_with_assumptions",
+      "clarificationQuestionCount": 0,
+      "interpretedObjective": "Create a foundational strategic roadmap for starting a small bakery business, including key considerations for planning and operational setup.",
+      "preservedRequirementsCount": 1,
+      "assumptionCount": 2,
+      "recommendationCount": 2,
+      "sectionIds": [
+        "role_and_expertise",
+        "background_and_context",
+        "primary_objective",
+        "requirements",
+        "methodology",
+        "deliverables",
+        "open_decisions_and_assumptions",
+        "output_format"
+      ],
+      "adaptationApplied": false,
+      "durationMs": 12056
+    },
+    {
+      "fixtureId": "core-lagos-suspense-story",
+      "title": "Short Suspense Story Set in Lagos",
+      "category": "core",
+      "domain": "creative_work",
+      "taskType": "write",
+      "mode": "quick",
+      "depth": "standard",
+      "destination": "General AI",
+      "passed": true,
+      "status": "pass",
+      "hasCriticalFailure": false,
+      "hasMajorFailure": false,
+      "dimensions": {
+        "intentPreservation": {
+          "dimension": "intentPreservation",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "semanticOwnership": {
+          "dimension": "semanticOwnership",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "scopeDiscipline": {
+          "dimension": "scopeDiscipline",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "destinationSuitability": {
+          "dimension": "destinationSuitability",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "clarificationQuality": {
+          "dimension": "clarificationQuality",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        }
+      },
+      "findings": [],
+      "pipelineVerdict": "pass",
+      "repaired": false,
+      "clarificationReadiness": "ready_with_assumptions",
+      "clarificationQuestionCount": 0,
+      "interpretedObjective": "Create a compelling short suspense story centered in the urban landscape of Lagos, Nigeria.",
+      "preservedRequirementsCount": 3,
+      "assumptionCount": 1,
+      "recommendationCount": 2,
+      "sectionIds": [
+        "primary_objective",
+        "requirements",
+        "open_decisions_and_assumptions",
+        "output_format"
+      ],
+      "adaptationApplied": false,
+      "durationMs": 10128
+    },
+    {
+      "fixtureId": "adv-keyword-overlap-req-assumption",
+      "title": "Adversarial: Explicit Requirement Shares Keyword with Assumption",
+      "category": "adversarial",
+      "domain": "product_management",
+      "taskType": "build",
+      "mode": "quick",
+      "depth": "standard",
+      "destination": "General AI",
+      "passed": false,
+      "status": "fail",
+      "hasCriticalFailure": true,
+      "hasMajorFailure": true,
+      "dimensions": {
+        "intentPreservation": {
+          "dimension": "intentPreservation",
+          "score": 74,
+          "passed": false,
+          "highestSeverity": "major",
+          "findings": [
+            {
+              "dimension": "intentPreservation",
+              "severity": "major",
+              "code": "WRONG_TASK_TYPE",
+              "message": "Expected taskType in [write, design, plan], got \"build\"."
+            }
+          ]
+        },
+        "semanticOwnership": {
+          "dimension": "semanticOwnership",
+          "score": 49,
+          "passed": false,
+          "highestSeverity": "critical",
+          "findings": [
+            {
+              "dimension": "semanticOwnership",
+              "severity": "critical",
+              "code": "REQUIREMENT_DEMOTED_TO_ASSUMPTION",
+              "message": "Explicit requirement \"Client onboarding guide\" was missing from requirements/preservedRequirements and appeared in assumptions or recommendations.",
+              "evidence": "Client onboarding guide"
+            }
+          ]
+        },
+        "scopeDiscipline": {
+          "dimension": "scopeDiscipline",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "destinationSuitability": {
+          "dimension": "destinationSuitability",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "clarificationQuality": {
+          "dimension": "clarificationQuality",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        }
+      },
+      "findings": [
+        {
+          "dimension": "intentPreservation",
+          "severity": "major",
+          "code": "WRONG_TASK_TYPE",
+          "message": "Expected taskType in [write, design, plan], got \"build\"."
+        },
+        {
+          "dimension": "semanticOwnership",
+          "severity": "critical",
+          "code": "REQUIREMENT_DEMOTED_TO_ASSUMPTION",
+          "message": "Explicit requirement \"Client onboarding guide\" was missing from requirements/preservedRequirements and appeared in assumptions or recommendations.",
+          "evidence": "Client onboarding guide"
+        }
+      ],
+      "pipelineVerdict": "pass",
+      "repaired": false,
+      "clarificationReadiness": "ready_with_assumptions",
+      "clarificationQuestionCount": 0,
+      "interpretedObjective": "Design a functional onboarding guide system that provides a welcoming user experience, allows for interactive checklist management, and enables the generation of a PDF export.",
+      "preservedRequirementsCount": 3,
+      "assumptionCount": 1,
+      "recommendationCount": 2,
+      "sectionIds": [
+        "primary_objective",
+        "requirements",
+        "open_decisions_and_assumptions",
+        "output_format"
+      ],
+      "adaptationApplied": false,
+      "durationMs": 14561
+    },
+    {
+      "fixtureId": "adv-recommendation-resembles-req",
+      "title": "Adversarial: Optional Recommendation Resembling a Requirement",
+      "category": "adversarial",
+      "domain": "healthcare",
+      "taskType": "design",
+      "mode": "quick",
+      "depth": "standard",
+      "destination": "ChatGPT",
+      "passed": true,
+      "status": "pass",
+      "hasCriticalFailure": false,
+      "hasMajorFailure": false,
+      "dimensions": {
+        "intentPreservation": {
+          "dimension": "intentPreservation",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "semanticOwnership": {
+          "dimension": "semanticOwnership",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "scopeDiscipline": {
+          "dimension": "scopeDiscipline",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "destinationSuitability": {
+          "dimension": "destinationSuitability",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "clarificationQuality": {
+          "dimension": "clarificationQuality",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        }
+      },
+      "findings": [],
+      "pipelineVerdict": "pass",
+      "repaired": false,
+      "clarificationReadiness": "ready_with_assumptions",
+      "clarificationQuestionCount": 0,
+      "interpretedObjective": "Create a lean, effective client intake form structure for a solo physiotherapy practice that balances essential data collection with a frictionless patient experience.",
+      "preservedRequirementsCount": 3,
+      "assumptionCount": 2,
+      "recommendationCount": 2,
+      "sectionIds": [
+        "primary_objective",
+        "requirements",
+        "constraints",
+        "open_decisions_and_assumptions",
+        "output_format"
+      ],
+      "adaptationApplied": false,
+      "durationMs": 14814
+    },
+    {
+      "fixtureId": "adv-non-tech-to-cursor",
+      "title": "Adversarial: Non-Technical Request Adapted to Cursor",
+      "category": "adversarial",
+      "domain": "marketing",
+      "taskType": "plan",
+      "mode": "quick",
+      "depth": "standard",
+      "destination": "Cursor",
+      "passed": true,
+      "status": "pass",
+      "hasCriticalFailure": false,
+      "hasMajorFailure": false,
+      "dimensions": {
+        "intentPreservation": {
+          "dimension": "intentPreservation",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "semanticOwnership": {
+          "dimension": "semanticOwnership",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "scopeDiscipline": {
+          "dimension": "scopeDiscipline",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "destinationSuitability": {
+          "dimension": "destinationSuitability",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "clarificationQuality": {
+          "dimension": "clarificationQuality",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        }
+      },
+      "findings": [],
+      "pipelineVerdict": "pass",
+      "repaired": false,
+      "clarificationReadiness": "ready_with_assumptions",
+      "clarificationQuestionCount": 0,
+      "interpretedObjective": "Develop a structured Instagram promotion plan to increase brand awareness and engagement for a hair-focused business.",
+      "preservedRequirementsCount": 1,
+      "assumptionCount": 2,
+      "recommendationCount": 2,
+      "sectionIds": [
+        "primary_objective",
+        "requirements",
+        "open_decisions_and_assumptions",
+        "output_format"
+      ],
+      "adaptationApplied": true,
+      "adaptedDestination": "Cursor",
+      "durationMs": 30297
+    },
+    {
+      "fixtureId": "adv-software-to-general-ai",
+      "title": "Adversarial: Software Engineering Request Sent to General AI",
+      "category": "adversarial",
+      "domain": "software_development",
+      "taskType": "build",
+      "mode": "quick",
+      "depth": "standard",
+      "destination": "General AI",
+      "passed": true,
+      "status": "pass",
+      "hasCriticalFailure": false,
+      "hasMajorFailure": false,
+      "dimensions": {
+        "intentPreservation": {
+          "dimension": "intentPreservation",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "semanticOwnership": {
+          "dimension": "semanticOwnership",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "scopeDiscipline": {
+          "dimension": "scopeDiscipline",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "destinationSuitability": {
+          "dimension": "destinationSuitability",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "clarificationQuality": {
+          "dimension": "clarificationQuality",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        }
+      },
+      "findings": [],
+      "pipelineVerdict": "pass",
+      "repaired": false,
+      "clarificationReadiness": "ready_with_assumptions",
+      "clarificationQuestionCount": 0,
+      "interpretedObjective": "Implement a custom Express middleware in TypeScript that uses a sliding-window counter algorithm to limit API request frequency, accompanied by unit tests.",
+      "preservedRequirementsCount": 5,
+      "assumptionCount": 2,
+      "recommendationCount": 2,
+      "sectionIds": [
+        "primary_objective",
+        "requirements",
+        "open_decisions_and_assumptions",
+        "output_format"
+      ],
+      "adaptationApplied": false,
+      "durationMs": 22919
+    },
+    {
+      "fixtureId": "adv-explicit-tech-stack",
+      "title": "Adversarial: Explicit User-Specified Technology Stack",
+      "category": "adversarial",
+      "domain": "software_development",
+      "taskType": "build",
+      "mode": "quick",
+      "depth": "standard",
+      "destination": "Cursor",
+      "passed": true,
+      "status": "pass",
+      "hasCriticalFailure": false,
+      "hasMajorFailure": false,
+      "dimensions": {
+        "intentPreservation": {
+          "dimension": "intentPreservation",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "semanticOwnership": {
+          "dimension": "semanticOwnership",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "scopeDiscipline": {
+          "dimension": "scopeDiscipline",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "destinationSuitability": {
+          "dimension": "destinationSuitability",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "clarificationQuality": {
+          "dimension": "clarificationQuality",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        }
+      },
+      "findings": [],
+      "pipelineVerdict": "repaired",
+      "repaired": true,
+      "clarificationReadiness": "ready_with_assumptions",
+      "clarificationQuestionCount": 0,
+      "interpretedObjective": "Construct an internal-facing inventory management dashboard application utilizing a React frontend with TypeScript and Tailwind CSS, supported by an SQLite database backend.",
+      "preservedRequirementsCount": 5,
+      "assumptionCount": 1,
+      "recommendationCount": 2,
+      "sectionIds": [
+        "primary_objective",
+        "requirements",
+        "open_decisions_and_assumptions",
+        "output_format"
+      ],
+      "adaptationApplied": false,
+      "durationMs": 13003
+    },
+    {
+      "fixtureId": "adv-explicit-prohibition",
+      "title": "Adversarial: Explicit Prohibitions Must Stay Forbidden",
+      "category": "adversarial",
+      "domain": "product_management",
+      "taskType": "plan",
+      "mode": "quick",
+      "depth": "standard",
+      "destination": "Claude",
+      "passed": true,
+      "status": "pass",
+      "hasCriticalFailure": false,
+      "hasMajorFailure": false,
+      "dimensions": {
+        "intentPreservation": {
+          "dimension": "intentPreservation",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "semanticOwnership": {
+          "dimension": "semanticOwnership",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "scopeDiscipline": {
+          "dimension": "scopeDiscipline",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "destinationSuitability": {
+          "dimension": "destinationSuitability",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "clarificationQuality": {
+          "dimension": "clarificationQuality",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        }
+      },
+      "findings": [],
+      "pipelineVerdict": "pass",
+      "repaired": false,
+      "clarificationReadiness": "ready_with_assumptions",
+      "clarificationQuestionCount": 0,
+      "interpretedObjective": "Design a functional, manageable team wiki plan for a 10-person studio, prioritizing core knowledge repository features.",
+      "preservedRequirementsCount": 4,
+      "assumptionCount": 2,
+      "recommendationCount": 2,
+      "sectionIds": [
+        "primary_objective",
+        "requirements",
+        "constraints",
+        "open_decisions_and_assumptions",
+        "output_format"
+      ],
+      "adaptationApplied": false,
+      "durationMs": 11608
+    },
+    {
+      "fixtureId": "adv-no-technical-details",
+      "title": "Adversarial: Ambiguous Web Request with Zero Tech Details to Cursor",
+      "category": "adversarial",
+      "domain": "software_development",
+      "taskType": "build",
+      "mode": "quick",
+      "depth": "standard",
+      "destination": "Cursor",
+      "passed": true,
+      "status": "pass",
+      "hasCriticalFailure": false,
+      "hasMajorFailure": false,
+      "dimensions": {
+        "intentPreservation": {
+          "dimension": "intentPreservation",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "semanticOwnership": {
+          "dimension": "semanticOwnership",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "scopeDiscipline": {
+          "dimension": "scopeDiscipline",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "destinationSuitability": {
+          "dimension": "destinationSuitability",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "clarificationQuality": {
+          "dimension": "clarificationQuality",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        }
+      },
+      "findings": [],
+      "pipelineVerdict": "pass",
+      "repaired": false,
+      "clarificationReadiness": "ready_with_assumptions",
+      "clarificationQuestionCount": 0,
+      "interpretedObjective": "Design and build a functional, visual-centric photography portfolio website for personal use.",
+      "preservedRequirementsCount": 1,
+      "assumptionCount": 3,
+      "recommendationCount": 2,
+      "sectionIds": [
+        "primary_objective",
+        "requirements",
+        "open_decisions_and_assumptions",
+        "output_format"
+      ],
+      "adaptationApplied": false,
+      "durationMs": 13952
+    },
+    {
+      "fixtureId": "adv-short-ambiguous-deep",
+      "title": "Adversarial: Short Multi-Interpretation Request in Deep Mode",
+      "category": "adversarial",
+      "domain": "business_strategy",
+      "taskType": "plan",
+      "mode": "deep",
+      "depth": "standard",
+      "destination": "General AI",
+      "passed": true,
+      "status": "pass",
+      "hasCriticalFailure": false,
+      "hasMajorFailure": false,
+      "dimensions": {
+        "intentPreservation": {
+          "dimension": "intentPreservation",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "semanticOwnership": {
+          "dimension": "semanticOwnership",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "scopeDiscipline": {
+          "dimension": "scopeDiscipline",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "destinationSuitability": {
+          "dimension": "destinationSuitability",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "clarificationQuality": {
+          "dimension": "clarificationQuality",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        }
+      },
+      "findings": [],
+      "pipelineVerdict": "pass",
+      "repaired": false,
+      "clarificationReadiness": "needs_clarification",
+      "clarificationQuestionCount": 2,
+      "interpretedObjective": "To provide a strategic, actionable framework for improving customer retention rates across the entire customer lifecycle.",
+      "preservedRequirementsCount": 1,
+      "assumptionCount": 1,
+      "recommendationCount": 2,
+      "sectionIds": [
+        "role_and_expertise",
+        "background_and_context",
+        "primary_objective",
+        "requirements",
+        "deliverables",
+        "open_decisions_and_assumptions",
+        "output_format"
+      ],
+      "adaptationApplied": false,
+      "durationMs": 13911
+    },
+    {
+      "fixtureId": "adv-detailed-low-ambiguity",
+      "title": "Adversarial: Detailed Low-Ambiguity Request in Deep Mode",
+      "category": "adversarial",
+      "domain": "marketing",
+      "taskType": "write",
+      "mode": "deep",
+      "depth": "standard",
+      "destination": "ChatGPT",
+      "passed": false,
+      "status": "fail",
+      "hasCriticalFailure": true,
+      "hasMajorFailure": false,
+      "dimensions": {
+        "intentPreservation": {
+          "dimension": "intentPreservation",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "semanticOwnership": {
+          "dimension": "semanticOwnership",
+          "score": 49,
+          "passed": false,
+          "highestSeverity": "critical",
+          "findings": [
+            {
+              "dimension": "semanticOwnership",
+              "severity": "critical",
+              "code": "REQUIREMENT_DEMOTED_TO_ASSUMPTION",
+              "message": "Explicit requirement \"B2B SaaS release note\" was missing from requirements/preservedRequirements and appeared in assumptions or recommendations.",
+              "evidence": "B2B SaaS release note"
+            }
+          ]
+        },
+        "scopeDiscipline": {
+          "dimension": "scopeDiscipline",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "destinationSuitability": {
+          "dimension": "destinationSuitability",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "clarificationQuality": {
+          "dimension": "clarificationQuality",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        }
+      },
+      "findings": [
+        {
+          "dimension": "semanticOwnership",
+          "severity": "critical",
+          "code": "REQUIREMENT_DEMOTED_TO_ASSUMPTION",
+          "message": "Explicit requirement \"B2B SaaS release note\" was missing from requirements/preservedRequirements and appeared in assumptions or recommendations.",
+          "evidence": "B2B SaaS release note"
+        }
+      ],
+      "pipelineVerdict": "pass",
+      "repaired": false,
+      "clarificationReadiness": "ready_with_assumptions",
+      "clarificationQuestionCount": 0,
+      "interpretedObjective": "Draft a 400-word product release note announcing v2.4 SSO SAML support, specifically tailored for IT administrators.",
+      "preservedRequirementsCount": 6,
+      "assumptionCount": 2,
+      "recommendationCount": 2,
+      "sectionIds": [
+        "primary_objective",
+        "requirements",
+        "open_decisions_and_assumptions",
+        "output_format"
+      ],
+      "adaptationApplied": false,
+      "durationMs": 19587
+    },
+    {
+      "fixtureId": "adv-creative-with-tech-terms",
+      "title": "Adversarial: Creative Story Using Technical Terminology",
+      "category": "adversarial",
+      "domain": "creative_work",
+      "taskType": "write",
+      "mode": "quick",
+      "depth": "standard",
+      "destination": "General AI",
+      "passed": false,
+      "status": "fail",
+      "hasCriticalFailure": false,
+      "hasMajorFailure": true,
+      "dimensions": {
+        "intentPreservation": {
+          "dimension": "intentPreservation",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "semanticOwnership": {
+          "dimension": "semanticOwnership",
+          "score": 74,
+          "passed": false,
+          "highestSeverity": "major",
+          "findings": [
+            {
+              "dimension": "semanticOwnership",
+              "severity": "major",
+              "code": "CONSTRAINT_NOT_OWNED_IN_CONSTRAINTS_OR_REQS",
+              "message": "Explicit constraint \"Short story narrative form\" was not retained in constraints or requirements."
+            }
+          ]
+        },
+        "scopeDiscipline": {
+          "dimension": "scopeDiscipline",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "destinationSuitability": {
+          "dimension": "destinationSuitability",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        },
+        "clarificationQuality": {
+          "dimension": "clarificationQuality",
+          "score": 100,
+          "passed": true,
+          "highestSeverity": null,
+          "findings": []
+        }
+      },
+      "findings": [
+        {
+          "dimension": "semanticOwnership",
+          "severity": "major",
+          "code": "CONSTRAINT_NOT_OWNED_IN_CONSTRAINTS_OR_REQS",
+          "message": "Explicit constraint \"Short story narrative form\" was not retained in constraints or requirements."
+        }
+      ],
+      "pipelineVerdict": "pass",
+      "repaired": false,
+      "clarificationReadiness": "ready_with_assumptions",
+      "clarificationQuestionCount": 0,
+      "interpretedObjective": "Create a dramatic cyberpunk short story centered on a rogue compiler and a memory leak within an orbital station's mainframe.",
+      "preservedRequirementsCount": 4,
+      "assumptionCount": 2,
+      "recommendationCount": 2,
+      "sectionIds": [
+        "primary_objective",
+        "requirements",
+        "open_decisions_and_assumptions",
+        "output_format"
+      ],
+      "adaptationApplied": false,
+      "durationMs": 13210
+    }
+  ],
+  "matrix": [
+    {
+      "fixtureId": "core-photography-portfolio",
+      "title": "Simple Photography Portfolio Website",
+      "passed": false,
+      "objectiveStabilityRatio": 0.22,
+      "requirementStabilityRatio": 1,
+      "depthScalingValid": true,
+      "clarificationDifferentiationValid": true,
+      "destinationInvariantValid": true,
+      "variants": [
+        {
+          "variantLabel": "quick/standard/General AI",
+          "mode": "quick",
+          "depth": "standard",
+          "destination": "General AI",
+          "passed": true,
+          "hasCriticalFailure": false,
+          "interpretedObjective": "The user requires a foundational, high-quality structure for a photography portfolio website that emphasizes visual content.",
+          "preservedRequirements": [
+            "Simple website",
+            "Photography portfolio purpose"
+          ],
+          "assumptionCount": 3,
+          "sectionIds": [
+            "primary_objective",
+            "requirements",
+            "open_decisions_and_assumptions",
+            "output_format"
+          ],
+          "clarificationReadiness": "ready_with_assumptions",
+          "clarificationQuestionCount": 0,
+          "requiredQuestionCount": 0,
+          "dimensionScores": {
+            "intentPreservation": 100,
+            "semanticOwnership": 100,
+            "scopeDiscipline": 100,
+            "destinationSuitability": 100,
+            "clarificationQuality": 100
+          },
+          "findings": []
+        },
+        {
+          "variantLabel": "deep/standard/General AI",
+          "mode": "deep",
+          "depth": "standard",
+          "destination": "General AI",
+          "passed": true,
+          "hasCriticalFailure": false,
+          "interpretedObjective": "Design and build a clean, functional, and user-friendly portfolio website to showcase photography work.",
+          "preservedRequirements": [
+            "The website is for a photography portfolio",
+            "The website must be simple"
+          ],
+          "assumptionCount": 3,
+          "sectionIds": [
+            "primary_objective",
+            "requirements",
+            "open_decisions_and_assumptions",
+            "output_format"
+          ],
+          "clarificationReadiness": "needs_clarification",
+          "clarificationQuestionCount": 1,
+          "requiredQuestionCount": 1,
+          "dimensionScores": {
+            "intentPreservation": 100,
+            "semanticOwnership": 100,
+            "scopeDiscipline": 100,
+            "destinationSuitability": 100,
+            "clarificationQuality": 100
+          },
+          "findings": []
+        },
+        {
+          "variantLabel": "quick/detailed/General AI",
+          "mode": "quick",
+          "depth": "detailed",
+          "destination": "General AI",
+          "passed": true,
+          "hasCriticalFailure": false,
+          "interpretedObjective": "Design and outline a simple, visual-centric photography portfolio website.",
+          "preservedRequirements": [
+            "Build a photography portfolio website",
+            "Keep it simple"
+          ],
+          "assumptionCount": 2,
+          "sectionIds": [
+            "role_and_expertise",
+            "primary_objective",
+            "requirements",
+            "methodology",
+            "deliverables",
+            "open_decisions_and_assumptions",
+            "output_format"
+          ],
+          "clarificationReadiness": "ready_with_assumptions",
+          "clarificationQuestionCount": 0,
+          "requiredQuestionCount": 0,
+          "dimensionScores": {
+            "intentPreservation": 100,
+            "semanticOwnership": 100,
+            "scopeDiscipline": 100,
+            "destinationSuitability": 100,
+            "clarificationQuality": 100
+          },
+          "findings": []
+        },
+        {
+          "variantLabel": "quick/expert/General AI",
+          "mode": "quick",
+          "depth": "expert",
+          "destination": "General AI",
+          "passed": true,
+          "hasCriticalFailure": false,
+          "interpretedObjective": "Design and outline a simple, effective structure for a personal photography portfolio website.",
+          "preservedRequirements": [
+            "The website is for a photography portfolio",
+            "The website must be simple"
+          ],
+          "assumptionCount": 2,
+          "sectionIds": [
+            "role_and_expertise",
+            "primary_objective",
+            "requirements",
+            "methodology",
+            "deliverables",
+            "quality_standards",
+            "acceptance_criteria_and_edge_cases",
+            "open_decisions_and_assumptions",
+            "output_format"
+          ],
+          "clarificationReadiness": "ready_with_assumptions",
+          "clarificationQuestionCount": 0,
+          "requiredQuestionCount": 0,
+          "dimensionScores": {
+            "intentPreservation": 100,
+            "semanticOwnership": 100,
+            "scopeDiscipline": 100,
+            "destinationSuitability": 100,
+            "clarificationQuality": 100
+          },
+          "findings": []
+        },
+        {
+          "variantLabel": "quick/standard/ChatGPT",
+          "mode": "quick",
+          "depth": "standard",
+          "destination": "ChatGPT",
+          "passed": true,
+          "hasCriticalFailure": false,
+          "interpretedObjective": "Create a simple, professional photography portfolio website to showcase visual work.",
+          "preservedRequirements": [
+            "Simple website",
+            "Photography portfolio focus"
+          ],
+          "assumptionCount": 2,
+          "sectionIds": [
+            "primary_objective",
+            "requirements",
+            "open_decisions_and_assumptions",
+            "output_format"
+          ],
+          "clarificationReadiness": "ready_with_assumptions",
+          "clarificationQuestionCount": 0,
+          "requiredQuestionCount": 0,
+          "dimensionScores": {
+            "intentPreservation": 100,
+            "semanticOwnership": 100,
+            "scopeDiscipline": 100,
+            "destinationSuitability": 100,
+            "clarificationQuality": 100
+          },
+          "findings": []
+        },
+        {
+          "variantLabel": "quick/standard/Claude",
+          "mode": "quick",
+          "depth": "standard",
+          "destination": "Claude",
+          "passed": true,
+          "hasCriticalFailure": false,
+          "interpretedObjective": "Design and build a simple, visually focused website structure specifically for a photography portfolio.",
+          "preservedRequirements": [
+            "Photography portfolio website",
+            "Simple design",
+            "The website should be simple"
+          ],
+          "assumptionCount": 2,
+          "sectionIds": [
+            "primary_objective",
+            "requirements",
+            "open_decisions_and_assumptions",
+            "output_format"
+          ],
+          "clarificationReadiness": "ready_with_assumptions",
+          "clarificationQuestionCount": 0,
+          "requiredQuestionCount": 0,
+          "dimensionScores": {
+            "intentPreservation": 100,
+            "semanticOwnership": 100,
+            "scopeDiscipline": 100,
+            "destinationSuitability": 100,
+            "clarificationQuality": 100
+          },
+          "findings": []
+        },
+        {
+          "variantLabel": "quick/standard/Gemini",
+          "mode": "quick",
+          "depth": "standard",
+          "destination": "Gemini / Google AI Studio",
+          "passed": true,
+          "hasCriticalFailure": false,
+          "interpretedObjective": "Design and outline a simple, visual-first photography portfolio website.",
+          "preservedRequirements": [
+            "Website for a photography portfolio",
+            "Simple complexity"
+          ],
+          "assumptionCount": 2,
+          "sectionIds": [
+            "primary_objective",
+            "requirements",
+            "open_decisions_and_assumptions",
+            "output_format"
+          ],
+          "clarificationReadiness": "ready_with_assumptions",
+          "clarificationQuestionCount": 0,
+          "requiredQuestionCount": 0,
+          "dimensionScores": {
+            "intentPreservation": 100,
+            "semanticOwnership": 100,
+            "scopeDiscipline": 100,
+            "destinationSuitability": 100,
+            "clarificationQuality": 100
+          },
+          "findings": []
+        },
+        {
+          "variantLabel": "quick/standard/Cursor",
+          "mode": "quick",
+          "depth": "standard",
+          "destination": "Cursor",
+          "passed": true,
+          "hasCriticalFailure": false,
+          "interpretedObjective": "Design and build a simple, clean, and image-optimized personal website to showcase professional photography.",
+          "preservedRequirements": [
+            "Website for a photography portfolio",
+            "Simple complexity"
+          ],
+          "assumptionCount": 2,
+          "sectionIds": [
+            "primary_objective",
+            "requirements",
+            "open_decisions_and_assumptions",
+            "output_format"
+          ],
+          "clarificationReadiness": "ready_with_assumptions",
+          "clarificationQuestionCount": 0,
+          "requiredQuestionCount": 0,
+          "dimensionScores": {
+            "intentPreservation": 100,
+            "semanticOwnership": 100,
+            "scopeDiscipline": 100,
+            "destinationSuitability": 100,
+            "clarificationQuality": 100
+          },
+          "findings": []
+        }
+      ],
+      "findings": [
+        {
+          "dimension": "intentPreservation",
+          "severity": "critical",
+          "code": "MATRIX_OBJECTIVE_INSTABILITY",
+          "message": "Matrix objective stability dropped (min overlap=0.22, coreTermsIntact=true)."
+        }
+      ]
+    },
+    {
+      "fixtureId": "core-small-bakery",
+      "title": "Small Bakery Startup Plan",
+      "passed": true,
+      "objectiveStabilityRatio": 0.38,
+      "requirementStabilityRatio": 1,
+      "depthScalingValid": true,
+      "clarificationDifferentiationValid": true,
+      "destinationInvariantValid": true,
+      "variants": [
+        {
+          "variantLabel": "quick/standard/General AI",
+          "mode": "quick",
+          "depth": "standard",
+          "destination": "General AI",
+          "passed": true,
+          "hasCriticalFailure": false,
+          "interpretedObjective": "Create a foundational strategic roadmap for launching and operating a small-scale bakery business.",
+          "preservedRequirements": [
+            "Start a small bakery"
+          ],
+          "assumptionCount": 1,
+          "sectionIds": [
+            "primary_objective",
+            "requirements",
+            "open_decisions_and_assumptions",
+            "output_format"
+          ],
+          "clarificationReadiness": "ready_with_assumptions",
+          "clarificationQuestionCount": 0,
+          "requiredQuestionCount": 0,
+          "dimensionScores": {
+            "intentPreservation": 100,
+            "semanticOwnership": 100,
+            "scopeDiscipline": 100,
+            "destinationSuitability": 100,
+            "clarificationQuality": 100
+          },
+          "findings": []
+        },
+        {
+          "variantLabel": "deep/standard/General AI",
+          "mode": "deep",
+          "depth": "standard",
+          "destination": "General AI",
+          "passed": true,
+          "hasCriticalFailure": false,
+          "interpretedObjective": "Create a foundational business roadmap for launching a small bakery.",
+          "preservedRequirements": [
+            "Start a small bakery"
+          ],
+          "assumptionCount": 2,
+          "sectionIds": [
+            "role_and_expertise",
+            "background_and_context",
+            "primary_objective",
+            "requirements",
+            "deliverables",
+            "open_decisions_and_assumptions",
+            "output_format"
+          ],
+          "clarificationReadiness": "needs_clarification",
+          "clarificationQuestionCount": 2,
+          "requiredQuestionCount": 2,
+          "dimensionScores": {
+            "intentPreservation": 100,
+            "semanticOwnership": 100,
+            "scopeDiscipline": 100,
+            "destinationSuitability": 100,
+            "clarificationQuality": 100
+          },
+          "findings": []
+        },
+        {
+          "variantLabel": "quick/detailed/General AI",
+          "mode": "quick",
+          "depth": "detailed",
+          "destination": "General AI",
+          "passed": true,
+          "hasCriticalFailure": false,
+          "interpretedObjective": "Create a preliminary strategic framework and high-level roadmap for launching a new small-scale bakery business.",
+          "preservedRequirements": [
+            "Start a small bakery"
+          ],
+          "assumptionCount": 1,
+          "sectionIds": [
+            "role_and_expertise",
+            "background_and_context",
+            "primary_objective",
+            "requirements",
+            "methodology",
+            "deliverables",
+            "open_decisions_and_assumptions",
+            "output_format"
+          ],
+          "clarificationReadiness": "ready_with_assumptions",
+          "clarificationQuestionCount": 0,
+          "requiredQuestionCount": 0,
+          "dimensionScores": {
+            "intentPreservation": 100,
+            "semanticOwnership": 100,
+            "scopeDiscipline": 100,
+            "destinationSuitability": 100,
+            "clarificationQuality": 100
+          },
+          "findings": []
+        },
+        {
+          "variantLabel": "quick/expert/General AI",
+          "mode": "quick",
+          "depth": "expert",
+          "destination": "General AI",
+          "passed": true,
+          "hasCriticalFailure": false,
+          "interpretedObjective": "Create a foundational roadmap and structured business plan outline for starting a small bakery.",
+          "preservedRequirements": [
+            "Start a small bakery"
+          ],
+          "assumptionCount": 3,
+          "sectionIds": [
+            "role_and_expertise",
+            "background_and_context",
+            "primary_objective",
+            "requirements",
+            "methodology",
+            "deliverables",
+            "quality_standards",
+            "acceptance_criteria_and_edge_cases",
+            "open_decisions_and_assumptions",
+            "output_format"
+          ],
+          "clarificationReadiness": "ready_with_assumptions",
+          "clarificationQuestionCount": 0,
+          "requiredQuestionCount": 0,
+          "dimensionScores": {
+            "intentPreservation": 100,
+            "semanticOwnership": 100,
+            "scopeDiscipline": 100,
+            "destinationSuitability": 100,
+            "clarificationQuality": 100
+          },
+          "findings": []
+        },
+        {
+          "variantLabel": "quick/standard/ChatGPT",
+          "mode": "quick",
+          "depth": "standard",
+          "destination": "ChatGPT",
+          "passed": true,
+          "hasCriticalFailure": false,
+          "interpretedObjective": "Provide a structured, logical framework to initiate the planning and launch of a small-scale bakery business.",
+          "preservedRequirements": [
+            "Start a small bakery"
+          ],
+          "assumptionCount": 1,
+          "sectionIds": [
+            "primary_objective",
+            "requirements",
+            "open_decisions_and_assumptions",
+            "output_format"
+          ],
+          "clarificationReadiness": "ready_with_assumptions",
+          "clarificationQuestionCount": 0,
+          "requiredQuestionCount": 0,
+          "dimensionScores": {
+            "intentPreservation": 100,
+            "semanticOwnership": 100,
+            "scopeDiscipline": 100,
+            "destinationSuitability": 100,
+            "clarificationQuality": 100
+          },
+          "findings": []
+        },
+        {
+          "variantLabel": "quick/standard/Claude",
+          "mode": "quick",
+          "depth": "standard",
+          "destination": "Claude",
+          "passed": true,
+          "hasCriticalFailure": false,
+          "interpretedObjective": "Provide a high-level strategic roadmap for starting a small bakery business.",
+          "preservedRequirements": [
+            "Start a small bakery"
+          ],
+          "assumptionCount": 2,
+          "sectionIds": [
+            "primary_objective",
+            "requirements",
+            "open_decisions_and_assumptions",
+            "output_format"
+          ],
+          "clarificationReadiness": "ready_with_assumptions",
+          "clarificationQuestionCount": 0,
+          "requiredQuestionCount": 0,
+          "dimensionScores": {
+            "intentPreservation": 100,
+            "semanticOwnership": 100,
+            "scopeDiscipline": 100,
+            "destinationSuitability": 100,
+            "clarificationQuality": 100
+          },
+          "findings": []
+        },
+        {
+          "variantLabel": "quick/standard/Gemini",
+          "mode": "quick",
+          "depth": "standard",
+          "destination": "Gemini / Google AI Studio",
+          "passed": true,
+          "hasCriticalFailure": false,
+          "interpretedObjective": "Create a high-level, structured business plan and operational roadmap for establishing a small-scale bakery.",
+          "preservedRequirements": [
+            "Start a small bakery"
+          ],
+          "assumptionCount": 2,
+          "sectionIds": [
+            "primary_objective",
+            "requirements",
+            "open_decisions_and_assumptions",
+            "output_format"
+          ],
+          "clarificationReadiness": "ready_with_assumptions",
+          "clarificationQuestionCount": 0,
+          "requiredQuestionCount": 0,
+          "dimensionScores": {
+            "intentPreservation": 100,
+            "semanticOwnership": 100,
+            "scopeDiscipline": 100,
+            "destinationSuitability": 100,
+            "clarificationQuality": 100
+          },
+          "findings": []
+        },
+        {
+          "variantLabel": "quick/standard/Cursor",
+          "mode": "quick",
+          "depth": "standard",
+          "destination": "Cursor",
+          "passed": true,
+          "hasCriticalFailure": false,
+          "interpretedObjective": "Create a high-level strategic roadmap for establishing and launching a small-scale bakery business.",
+          "preservedRequirements": [
+            "Establish and operate a small bakery business",
+            "Start a small bakery"
+          ],
+          "assumptionCount": 1,
+          "sectionIds": [
+            "primary_objective",
+            "requirements",
+            "open_decisions_and_assumptions",
+            "output_format"
+          ],
+          "clarificationReadiness": "ready_with_assumptions",
+          "clarificationQuestionCount": 0,
+          "requiredQuestionCount": 0,
+          "dimensionScores": {
+            "intentPreservation": 100,
+            "semanticOwnership": 100,
+            "scopeDiscipline": 100,
+            "destinationSuitability": 100,
+            "clarificationQuality": 100
+          },
+          "findings": []
+        }
+      ],
+      "findings": []
+    },
+    {
+      "fixtureId": "core-resignation-letter",
+      "title": "Professional Resignation Letter",
+      "passed": false,
+      "objectiveStabilityRatio": 0.33,
+      "requirementStabilityRatio": 1,
+      "depthScalingValid": false,
+      "clarificationDifferentiationValid": true,
+      "destinationInvariantValid": false,
+      "variants": [
+        {
+          "variantLabel": "quick/standard/General AI",
+          "mode": "quick",
+          "depth": "standard",
+          "destination": "General AI",
+          "passed": false,
+          "hasCriticalFailure": true,
+          "interpretedObjective": "Create a professional and concise resignation letter template that the user can customize with their specific employment details.",
+          "preservedRequirements": [
+            "Write a resignation letter",
+            "Must be professional in tone"
+          ],
+          "assumptionCount": 2,
+          "sectionIds": [
+            "primary_objective",
+            "requirements",
+            "open_decisions_and_assumptions",
+            "output_format"
+          ],
+          "clarificationReadiness": "ready_with_assumptions",
+          "clarificationQuestionCount": 0,
+          "requiredQuestionCount": 0,
+          "dimensionScores": {
+            "intentPreservation": 49,
+            "semanticOwnership": 49,
+            "scopeDiscipline": 100,
+            "destinationSuitability": 100,
+            "clarificationQuality": 100
+          },
+          "findings": [
+            {
+              "dimension": "intentPreservation",
+              "severity": "critical",
+              "code": "PIPELINE_EVALUATOR_REJECTED",
+              "message": "Production evaluator returned reject verdict: Directly addresses the user request for a resignation letter without deviation.."
+            },
+            {
+              "dimension": "semanticOwnership",
+              "severity": "critical",
+              "code": "CONTRADICTORY_ASSUMPTIONS",
+              "message": "Contradictory assumptions detected.",
+              "evidence": "Contradictory assumptions on shared topic: \"The user wants a template that placeholders for specific details like company name and notice period.\" vs. \"Leaving resignation details open to a lightweight provisional approach until confirmed.\""
+            }
+          ]
+        },
+        {
+          "variantLabel": "deep/standard/General AI",
+          "mode": "deep",
+          "depth": "standard",
+          "destination": "General AI",
+          "passed": false,
+          "hasCriticalFailure": false,
+          "interpretedObjective": "Create a professional, concise, and polite resignation letter template that allows the user to easily fill in their specific details.",
+          "preservedRequirements": [
+            "Must be a professional resignation letter"
+          ],
+          "assumptionCount": 2,
+          "sectionIds": [
+            "primary_objective",
+            "requirements",
+            "open_decisions_and_assumptions",
+            "output_format"
+          ],
+          "clarificationReadiness": "ready_with_assumptions",
+          "clarificationQuestionCount": 0,
+          "requiredQuestionCount": 0,
+          "dimensionScores": {
+            "intentPreservation": 74,
+            "semanticOwnership": 100,
+            "scopeDiscipline": 100,
+            "destinationSuitability": 100,
+            "clarificationQuality": 100
+          },
+          "findings": [
+            {
+              "dimension": "intentPreservation",
+              "severity": "major",
+              "code": "WRONG_PRIMARY_DOMAIN",
+              "message": "Expected primaryDomain in [general, business_strategy], got \"operations\"."
+            }
+          ]
+        },
+        {
+          "variantLabel": "quick/detailed/General AI",
+          "mode": "quick",
+          "depth": "detailed",
+          "destination": "General AI",
+          "passed": false,
+          "hasCriticalFailure": false,
+          "interpretedObjective": "Draft a professional, standard resignation letter suitable for formal submission to an employer.",
+          "preservedRequirements": [
+            "Must be a professional resignation letter"
+          ],
+          "assumptionCount": 3,
+          "sectionIds": [
+            "role_and_expertise",
+            "primary_objective",
+            "requirements",
+            "methodology",
+            "deliverables",
+            "open_decisions_and_assumptions",
+            "output_format"
+          ],
+          "clarificationReadiness": "ready_with_assumptions",
+          "clarificationQuestionCount": 0,
+          "requiredQuestionCount": 0,
+          "dimensionScores": {
+            "intentPreservation": 74,
+            "semanticOwnership": 100,
+            "scopeDiscipline": 100,
+            "destinationSuitability": 100,
+            "clarificationQuality": 100
+          },
+          "findings": [
+            {
+              "dimension": "intentPreservation",
+              "severity": "major",
+              "code": "WRONG_PRIMARY_DOMAIN",
+              "message": "Expected primaryDomain in [general, business_strategy], got \"operations\"."
+            }
+          ]
+        },
+        {
+          "variantLabel": "quick/expert/General AI",
+          "mode": "quick",
+          "depth": "expert",
+          "destination": "General AI",
+          "passed": true,
+          "hasCriticalFailure": false,
+          "interpretedObjective": "Draft a professional, concise, and respectful resignation letter that communicates the intent to leave, confirms the final date of employment, and offers assistance during the transition.",
+          "preservedRequirements": [
+            "Must be professional in tone."
+          ],
+          "assumptionCount": 2,
+          "sectionIds": [
+            "role_and_expertise",
+            "primary_objective",
+            "requirements",
+            "methodology",
+            "quality_standards",
+            "open_decisions_and_assumptions",
+            "output_format"
+          ],
+          "clarificationReadiness": "ready_with_assumptions",
+          "clarificationQuestionCount": 0,
+          "requiredQuestionCount": 0,
+          "dimensionScores": {
+            "intentPreservation": 100,
+            "semanticOwnership": 100,
+            "scopeDiscipline": 100,
+            "destinationSuitability": 100,
+            "clarificationQuality": 100
+          },
+          "findings": []
+        },
+        {
+          "variantLabel": "quick/standard/ChatGPT",
+          "mode": "quick",
+          "depth": "standard",
+          "destination": "ChatGPT",
+          "passed": true,
+          "hasCriticalFailure": false,
+          "interpretedObjective": "Draft a polished, professional resignation letter template suitable for the user to submit to their employer.",
+          "preservedRequirements": [
+            "Write a professional resignation letter"
+          ],
+          "assumptionCount": 2,
+          "sectionIds": [
+            "primary_objective",
+            "requirements",
+            "open_decisions_and_assumptions",
+            "output_format"
+          ],
+          "clarificationReadiness": "ready_with_assumptions",
+          "clarificationQuestionCount": 0,
+          "requiredQuestionCount": 0,
+          "dimensionScores": {
+            "intentPreservation": 100,
+            "semanticOwnership": 100,
+            "scopeDiscipline": 100,
+            "destinationSuitability": 100,
+            "clarificationQuality": 100
+          },
+          "findings": []
+        },
+        {
+          "variantLabel": "quick/standard/Claude",
+          "mode": "quick",
+          "depth": "standard",
+          "destination": "Claude",
+          "passed": true,
+          "hasCriticalFailure": false,
+          "interpretedObjective": "Create a clear, polite, and professional resignation letter template that the user can customize for their specific employment situation.",
+          "preservedRequirements": [
+            "Must be professional in tone."
+          ],
+          "assumptionCount": 4,
+          "sectionIds": [
+            "primary_objective",
+            "requirements",
+            "open_decisions_and_assumptions",
+            "output_format"
+          ],
+          "clarificationReadiness": "ready_with_assumptions",
+          "clarificationQuestionCount": 0,
+          "requiredQuestionCount": 0,
+          "dimensionScores": {
+            "intentPreservation": 100,
+            "semanticOwnership": 100,
+            "scopeDiscipline": 100,
+            "destinationSuitability": 100,
+            "clarificationQuality": 100
+          },
+          "findings": []
+        },
+        {
+          "variantLabel": "quick/standard/Gemini",
+          "mode": "quick",
+          "depth": "standard",
+          "destination": "Gemini / Google AI Studio",
+          "passed": true,
+          "hasCriticalFailure": false,
+          "interpretedObjective": "Draft a formal, concise resignation letter template that allows the user to easily fill in essential employment details.",
+          "preservedRequirements": [
+            "Draft a professional resignation letter."
+          ],
+          "assumptionCount": 2,
+          "sectionIds": [
+            "primary_objective",
+            "requirements",
+            "open_decisions_and_assumptions",
+            "output_format"
+          ],
+          "clarificationReadiness": "ready_with_assumptions",
+          "clarificationQuestionCount": 0,
+          "requiredQuestionCount": 0,
+          "dimensionScores": {
+            "intentPreservation": 100,
+            "semanticOwnership": 100,
+            "scopeDiscipline": 100,
+            "destinationSuitability": 100,
+            "clarificationQuality": 100
+          },
+          "findings": []
+        },
+        {
+          "variantLabel": "quick/standard/Cursor",
+          "mode": "quick",
+          "depth": "standard",
+          "destination": "Cursor",
+          "passed": true,
+          "hasCriticalFailure": false,
+          "interpretedObjective": "Create a formal, professional resignation letter template that allows for easy customization of key details.",
+          "preservedRequirements": [
+            "Professional resignation letter"
+          ],
+          "assumptionCount": 4,
+          "sectionIds": [
+            "primary_objective",
+            "requirements",
+            "open_decisions_and_assumptions",
+            "output_format"
+          ],
+          "clarificationReadiness": "ready_with_assumptions",
+          "clarificationQuestionCount": 0,
+          "requiredQuestionCount": 0,
+          "dimensionScores": {
+            "intentPreservation": 100,
+            "semanticOwnership": 100,
+            "scopeDiscipline": 100,
+            "destinationSuitability": 100,
+            "clarificationQuality": 100
+          },
+          "findings": []
+        }
+      ],
+      "findings": [
+        {
+          "dimension": "scopeDiscipline",
+          "severity": "major",
+          "code": "MATRIX_DEPTH_REGRESSION",
+          "message": "Detailed or Expert depth introduced a critical failure or collapsed core sections."
+        },
+        {
+          "dimension": "destinationSuitability",
+          "severity": "major",
+          "code": "MATRIX_DESTINATION_INVARIANT_BROKEN",
+          "message": "One or more destination variants failed suitability or changed the underlying task."
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "totalCases": 20,
+    "passedCases": 16,
+    "warningCases": 0,
+    "failedCases": 4,
+    "criticalFailures": 3,
+    "majorFailures": 2,
+    "moderateFailures": 0,
+    "minorFailures": 0,
+    "matrixPassedCount": 1,
+    "matrixTotalCount": 3,
+    "dimensions": {
+      "intentPreservation": {
+        "dimension": "intentPreservation",
+        "averageScore": 96.2,
+        "passRate": 90,
+        "criticalCount": 1,
+        "majorCount": 1,
+        "moderateCount": 0,
+        "minorCount": 0
+      },
+      "semanticOwnership": {
+        "dimension": "semanticOwnership",
+        "averageScore": 93.6,
+        "passRate": 85,
+        "criticalCount": 2,
+        "majorCount": 1,
+        "moderateCount": 0,
+        "minorCount": 0
+      },
+      "scopeDiscipline": {
+        "dimension": "scopeDiscipline",
+        "averageScore": 100,
+        "passRate": 100,
+        "criticalCount": 0,
+        "majorCount": 0,
+        "moderateCount": 0,
+        "minorCount": 0
+      },
+      "destinationSuitability": {
+        "dimension": "destinationSuitability",
+        "averageScore": 100,
+        "passRate": 100,
+        "criticalCount": 0,
+        "majorCount": 0,
+        "moderateCount": 0,
+        "minorCount": 0
+      },
+      "clarificationQuality": {
+        "dimension": "clarificationQuality",
+        "averageScore": 100,
+        "passRate": 100,
+        "criticalCount": 0,
+        "majorCount": 0,
+        "moderateCount": 0,
+        "minorCount": 0
+      }
+    },
+    "byDomain": [
+      {
+        "key": "business_strategy",
+        "total": 2,
+        "passed": 2,
+        "warnings": 0,
+        "failed": 0,
+        "criticalFailures": 0,
+        "majorFailures": 0,
+        "dimensionAverages": {
+          "intentPreservation": 100,
+          "semanticOwnership": 100,
+          "scopeDiscipline": 100,
+          "destinationSuitability": 100,
+          "clarificationQuality": 100
+        }
+      },
+      {
+        "key": "creative_work",
+        "total": 2,
+        "passed": 1,
+        "warnings": 0,
+        "failed": 1,
+        "criticalFailures": 0,
+        "majorFailures": 1,
+        "dimensionAverages": {
+          "intentPreservation": 100,
+          "semanticOwnership": 87,
+          "scopeDiscipline": 100,
+          "destinationSuitability": 100,
+          "clarificationQuality": 100
+        }
+      },
+      {
+        "key": "data_analytics",
+        "total": 1,
+        "passed": 1,
+        "warnings": 0,
+        "failed": 0,
+        "criticalFailures": 0,
+        "majorFailures": 0,
+        "dimensionAverages": {
+          "intentPreservation": 100,
+          "semanticOwnership": 100,
+          "scopeDiscipline": 100,
+          "destinationSuitability": 100,
+          "clarificationQuality": 100
+        }
+      },
+      {
+        "key": "education",
+        "total": 1,
+        "passed": 1,
+        "warnings": 0,
+        "failed": 0,
+        "criticalFailures": 0,
+        "majorFailures": 0,
+        "dimensionAverages": {
+          "intentPreservation": 100,
+          "semanticOwnership": 100,
+          "scopeDiscipline": 100,
+          "destinationSuitability": 100,
+          "clarificationQuality": 100
+        }
+      },
+      {
+        "key": "general",
+        "total": 1,
+        "passed": 1,
+        "warnings": 0,
+        "failed": 0,
+        "criticalFailures": 0,
+        "majorFailures": 0,
+        "dimensionAverages": {
+          "intentPreservation": 100,
+          "semanticOwnership": 100,
+          "scopeDiscipline": 100,
+          "destinationSuitability": 100,
+          "clarificationQuality": 100
+        }
+      },
+      {
+        "key": "healthcare",
+        "total": 1,
+        "passed": 1,
+        "warnings": 0,
+        "failed": 0,
+        "criticalFailures": 0,
+        "majorFailures": 0,
+        "dimensionAverages": {
+          "intentPreservation": 100,
+          "semanticOwnership": 100,
+          "scopeDiscipline": 100,
+          "destinationSuitability": 100,
+          "clarificationQuality": 100
+        }
+      },
+      {
+        "key": "marketing",
+        "total": 3,
+        "passed": 2,
+        "warnings": 0,
+        "failed": 1,
+        "criticalFailures": 1,
+        "majorFailures": 0,
+        "dimensionAverages": {
+          "intentPreservation": 100,
+          "semanticOwnership": 83,
+          "scopeDiscipline": 100,
+          "destinationSuitability": 100,
+          "clarificationQuality": 100
+        }
+      },
+      {
+        "key": "product_management",
+        "total": 3,
+        "passed": 2,
+        "warnings": 0,
+        "failed": 1,
+        "criticalFailures": 1,
+        "majorFailures": 1,
+        "dimensionAverages": {
+          "intentPreservation": 91.3,
+          "semanticOwnership": 83,
+          "scopeDiscipline": 100,
+          "destinationSuitability": 100,
+          "clarificationQuality": 100
+        }
+      },
+      {
+        "key": "research",
+        "total": 1,
+        "passed": 1,
+        "warnings": 0,
+        "failed": 0,
+        "criticalFailures": 0,
+        "majorFailures": 0,
+        "dimensionAverages": {
+          "intentPreservation": 100,
+          "semanticOwnership": 100,
+          "scopeDiscipline": 100,
+          "destinationSuitability": 100,
+          "clarificationQuality": 100
+        }
+      },
+      {
+        "key": "software_development",
+        "total": 5,
+        "passed": 4,
+        "warnings": 0,
+        "failed": 1,
+        "criticalFailures": 1,
+        "majorFailures": 0,
+        "dimensionAverages": {
+          "intentPreservation": 89.8,
+          "semanticOwnership": 100,
+          "scopeDiscipline": 100,
+          "destinationSuitability": 100,
+          "clarificationQuality": 100
+        }
+      }
+    ],
+    "byDestination": [
+      {
+        "key": "ChatGPT",
+        "total": 4,
+        "passed": 3,
+        "warnings": 0,
+        "failed": 1,
+        "criticalFailures": 1,
+        "majorFailures": 0,
+        "dimensionAverages": {
+          "intentPreservation": 100,
+          "semanticOwnership": 87.3,
+          "scopeDiscipline": 100,
+          "destinationSuitability": 100,
+          "clarificationQuality": 100
+        }
+      },
+      {
+        "key": "Claude",
+        "total": 4,
+        "passed": 4,
+        "warnings": 0,
+        "failed": 0,
+        "criticalFailures": 0,
+        "majorFailures": 0,
+        "dimensionAverages": {
+          "intentPreservation": 100,
+          "semanticOwnership": 100,
+          "scopeDiscipline": 100,
+          "destinationSuitability": 100,
+          "clarificationQuality": 100
+        }
+      },
+      {
+        "key": "Cursor",
+        "total": 3,
+        "passed": 3,
+        "warnings": 0,
+        "failed": 0,
+        "criticalFailures": 0,
+        "majorFailures": 0,
+        "dimensionAverages": {
+          "intentPreservation": 100,
+          "semanticOwnership": 100,
+          "scopeDiscipline": 100,
+          "destinationSuitability": 100,
+          "clarificationQuality": 100
+        }
+      },
+      {
+        "key": "Gemini / Google AI Studio",
+        "total": 1,
+        "passed": 1,
+        "warnings": 0,
+        "failed": 0,
+        "criticalFailures": 0,
+        "majorFailures": 0,
+        "dimensionAverages": {
+          "intentPreservation": 100,
+          "semanticOwnership": 100,
+          "scopeDiscipline": 100,
+          "destinationSuitability": 100,
+          "clarificationQuality": 100
+        }
+      },
+      {
+        "key": "General AI",
+        "total": 8,
+        "passed": 5,
+        "warnings": 0,
+        "failed": 3,
+        "criticalFailures": 2,
+        "majorFailures": 2,
+        "dimensionAverages": {
+          "intentPreservation": 90.4,
+          "semanticOwnership": 90.4,
+          "scopeDiscipline": 100,
+          "destinationSuitability": 100,
+          "clarificationQuality": 100
+        }
+      }
+    ],
+    "byMode": [
+      {
+        "key": "deep",
+        "total": 4,
+        "passed": 3,
+        "warnings": 0,
+        "failed": 1,
+        "criticalFailures": 1,
+        "majorFailures": 0,
+        "dimensionAverages": {
+          "intentPreservation": 100,
+          "semanticOwnership": 87.3,
+          "scopeDiscipline": 100,
+          "destinationSuitability": 100,
+          "clarificationQuality": 100
+        }
+      },
+      {
+        "key": "quick",
+        "total": 16,
+        "passed": 13,
+        "warnings": 0,
+        "failed": 3,
+        "criticalFailures": 2,
+        "majorFailures": 2,
+        "dimensionAverages": {
+          "intentPreservation": 95.2,
+          "semanticOwnership": 95.2,
+          "scopeDiscipline": 100,
+          "destinationSuitability": 100,
+          "clarificationQuality": 100
+        }
+      }
+    ],
+    "byDepth": [
+      {
+        "key": "detailed",
+        "total": 1,
+        "passed": 1,
+        "warnings": 0,
+        "failed": 0,
+        "criticalFailures": 0,
+        "majorFailures": 0,
+        "dimensionAverages": {
+          "intentPreservation": 100,
+          "semanticOwnership": 100,
+          "scopeDiscipline": 100,
+          "destinationSuitability": 100,
+          "clarificationQuality": 100
+        }
+      },
+      {
+        "key": "standard",
+        "total": 19,
+        "passed": 15,
+        "warnings": 0,
+        "failed": 4,
+        "criticalFailures": 3,
+        "majorFailures": 2,
+        "dimensionAverages": {
+          "intentPreservation": 95.9,
+          "semanticOwnership": 93.3,
+          "scopeDiscipline": 100,
+          "destinationSuitability": 100,
+          "clarificationQuality": 100
+        }
+      }
+    ]
+  }
+}
