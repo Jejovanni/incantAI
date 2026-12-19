@@ -29,7 +29,7 @@ export function Footer({
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-14 border-b border-obsidian/12 dark:border-parchment/12">
           {/* Brand Column */}
-          <div className="md:col-span-4 space-y-4">
+          <div className="md:col-span-6 space-y-4">
             <a
               href="/"
               onClick={(e) => handleHomeAnchor(e, '#top')}
@@ -94,15 +94,6 @@ export function Footer({
                   Use cases
                 </a>
               </li>
-              <li>
-                <a
-                  href="/#pricing"
-                  onClick={(e) => handleHomeAnchor(e, '#pricing')}
-                  className="hover:text-sage-deep dark:hover:text-sage transition-colors"
-                >
-                  Pricing
-                </a>
-              </li>
             </ul>
           </div>
 
@@ -120,18 +111,6 @@ export function Footer({
                 >
                   About
                 </button>
-              </li>
-              <li>
-                <a
-                  href="/brand"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigateBrand();
-                  }}
-                  className="hover:text-sage-deep dark:hover:text-sage transition-colors"
-                >
-                  Brand identity
-                </a>
               </li>
               <li>
                 <button
@@ -159,51 +138,6 @@ export function Footer({
                 >
                   Contact
                 </button>
-              </li>
-            </ul>
-          </div>
-
-          {/* Social Column */}
-          <div className="md:col-span-2 space-y-3">
-            <p className="font-mono text-xs text-ash-muted dark:text-ash-soft">
-              Social
-            </p>
-            <ul className="space-y-2.5 text-sm">
-              <li>
-                <a
-                  href="#top"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onOpenSheet('contact');
-                  }}
-                  className="hover:text-sage-deep dark:hover:text-sage transition-colors"
-                >
-                  X / Twitter
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#top"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onOpenSheet('contact');
-                  }}
-                  className="hover:text-sage-deep dark:hover:text-sage transition-colors"
-                >
-                  LinkedIn
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#top"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onOpenSheet('contact');
-                  }}
-                  className="hover:text-sage-deep dark:hover:text-sage transition-colors"
-                >
-                  GitHub
-                </a>
               </li>
             </ul>
           </div>

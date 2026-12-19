@@ -7,7 +7,6 @@ import { ExperiencesSection } from './components/ExperiencesSection';
 import { DisciplinesSection } from './components/DisciplinesSection';
 import { DestinationsSection } from './components/DestinationsSection';
 import { ProductPreviewSection } from './components/ProductPreviewSection';
-import { PricingSection } from './components/PricingSection';
 import { IdentitySpecimenSection } from './components/IdentitySpecimenSection';
 import { FinalCtaSection } from './components/FinalCtaSection';
 import { Footer } from './components/Footer';
@@ -229,11 +228,6 @@ export default function App() {
             externalMode={studioMode}
             studioRef={studioRef}
             onOpenFullWorkspace={(payload) => launchWorkspace(payload)}
-          />
-          <PricingSection
-            onSelectPlan={(planName) =>
-              setSheet({ type: 'auth', mode: 'getstarted', planName })
-            }
           />
           <FinalCtaSection onStartWithIncant={() => launchWorkspace()} />
         </main>
