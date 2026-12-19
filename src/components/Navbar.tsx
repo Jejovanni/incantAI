@@ -109,14 +109,6 @@ export function Navbar({
 
           <button
             type="button"
-            onClick={() => onOpenAuth('signin')}
-            className="text-sm text-ash-muted dark:text-ash-soft hover:text-obsidian dark:hover:text-parchment transition-colors whitespace-nowrap shrink-0 cursor-pointer py-2 px-1"
-          >
-            Sign in
-          </button>
-
-          <button
-            type="button"
             onClick={onLaunchWorkspace}
             className="px-4 py-2 text-sm font-medium bg-obsidian text-parchment dark:bg-parchment dark:text-obsidian hover:opacity-88 transition-opacity rounded-sm whitespace-nowrap shrink-0 cursor-pointer"
           >
@@ -177,16 +169,6 @@ export function Navbar({
             ))}
           </nav>
           <div className="mt-6 pt-5 border-t border-obsidian/10 dark:border-parchment/10 flex flex-col gap-3">
-            <button
-              type="button"
-              onClick={() => {
-                setMobileOpen(false);
-                onOpenAuth('signin');
-              }}
-              className="w-full py-3 text-sm text-obsidian dark:text-parchment border border-obsidian/20 dark:border-parchment/20 rounded-sm"
-            >
-              Sign in
-            </button>
             <button
               type="button"
               onClick={() => {
