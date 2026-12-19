@@ -46,8 +46,7 @@ const INFO_CONTENT: Record<
     kicker: 'Contact & Channels',
     title: 'Reach the INCANT studio.',
     paragraphs: [
-      'For studio partnerships, enterprise terminology libraries, editorial press inquiries, or early-access invitations, leave your email below or write directly to hello@incant.studio.',
-      'Social dispatches are published under @incantstudio across X, LinkedIn and GitHub.',
+      'For studio partnerships, enterprise terminology libraries, editorial press inquiries, or early-access invitations, leave your email below.',
     ],
   },
 };
@@ -89,6 +88,13 @@ export function EditorialSheet({
     }
     setError('');
     setSubmitted(true);
+    if (sheet.type === 'info' && sheet.topic === 'contact') {
+      const subject = encodeURIComponent('INCANT Inquiry');
+      const body = encodeURIComponent(
+        `Hi,\n\nI'd like to get in touch regarding INCANT.\n\nReply-to: ${trimmed}\n`
+      );
+      window.location.href = `mailto:jejovanni@gmail.com?subject=${subject}&body=${body}`;
+    }
   };
 
   return (
@@ -304,9 +310,21 @@ export function EditorialSheet({
             )}
 
             {sheet.topic === 'contact' && submitted && (
-              <div className="pt-4 mt-4 border-t border-obsidian/12 dark:border-parchment/12 flex items-center gap-2 font-mono text-xs text-sage-deep dark:text-sage">
-                <Check className="w-4 h-4" />
-                Received for {email} (local preview confirmation).
+              <div className="pt-4 mt-4 border-t border-obsidian/12 dark:border-parchment/12 space-y-1.5 font-mono text-xs text-sage-deep dark:text-sage">
+                <div className="flex items-center gap-2">
+                  <Check className="w-4 h-4" />
+                  Opening your email client to contact jejovanni@gmail.com.
+                </div>
+                <p className="text-ash-muted dark:text-ash-soft pl-6">
+                  If nothing opened, write directly to{' '}
+                  <a
+                    href={`mailto:jejovanni@gmail.com?subject=${encodeURIComponent('INCANT Inquiry')}&body=${encodeURIComponent(`Reply-to: ${email}\n`)}`}
+                    className="underline hover:text-obsidian dark:hover:text-parchment"
+                  >
+                    jejovanni@gmail.com
+                  </a>
+                  .
+                </p>
               </div>
             )}
 
