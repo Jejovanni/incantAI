@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: incant
+    runtime: node
+    plan: free
+    autoDeploy: true
+    healthCheckPath: /api/health
+    # --include=dev ensures tsx (used by `npm start`) and vite are installed even when NODE_ENV=production
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "true"
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: APP_URL
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: GEMINI_MODEL
+        sync: false
+      - key: RATE_LIMIT_MAX_PER_MIN
+        value: "20"
+      - key: DAILY_REQUEST_CAP
+        value: "1000"
+      - key: MAX_INPUT_CHARS
+        value: "12000"
