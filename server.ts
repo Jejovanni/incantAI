@@ -43,6 +43,15 @@ const FeedbackRequestSchema = z.object({
   depth: z.enum(['standard', 'detailed', 'expert']).optional(),
 });
 
+const ContactRequestSchema = z.object({
+  email: z.string().trim().email('Please enter a valid email address.').max(200),
+  message: z
+    .string()
+    .trim()
+    .min(5, 'Please write a short message (at least 5 characters).')
+    .max(2000, 'Message must be 2000 characters or fewer.'),
+});
+
 async function startServer() {
   const app = express();
   app.disable('x-powered-by');
@@ -62,6 +71,10 @@ async function startServer() {
   const feedbackRateLimit = createRateLimiter({
     maxRequests: 30,
     label: 'feedback API',
+  });
+  const contactRateLimit = createRateLimiter({
+    maxRequests: 10,
+    label: 'contact API',
   });
   const dailyQuota = createDailyQuotaGuard(DAILY_REQUEST_CAP);
   const inputLengthGuard = createPayloadLengthGuard(MAX_INPUT_CHARS);
@@ -156,6 +169,62 @@ async function startServer() {
       res.status(201).json({ ok: true });
     } catch (error) {
       handleRouteError(error, res, 'Unable to record feedback.');
+    }
+  });
+
+  app.post('/api/incant/contact', contactRateLimit, async (req, res) => {
+    try {
+      const payload = parseRequestBody(ContactRequestSchema, req.body);
+      const accessKey = process.env.WEB3FORMS_ACCESS_KEY?.trim();
+
+      console.log(
+        JSON.stringify({
+          event: 'incant_contact',
+          timestamp: new Date().toISOString(),
+          replyTo: payload.email,
+          message: payload.message,
+          forwardingConfigured: Boolean(accessKey),
+        })
+      );
+
+      if (accessKey) {
+        const forwardRes = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            access_key: accessKey,
+            subject: 'New INCANT Contact Message',
+            from_name: 'INCANT Studio Contact',
+            replyto: payload.email,
+            email: payload.email,
+            message: payload.message,
+          }),
+          signal: AbortSignal.timeout(10_000),
+        });
+
+        const forwardJson = (await forwardRes.json().catch(() => null)) as {
+          success?: boolean;
+          message?: string;
+        } | null;
+
+        if (!forwardRes.ok || !forwardJson?.success) {
+          console.error('[contact-forward-error]', forwardRes.status, forwardJson);
+          res.status(502).json({
+            error: 'Unable to deliver your message right now. Please try again later.',
+          });
+          return;
+        }
+      }
+
+      res.status(201).json({
+        ok: true,
+        delivered: accessKey ? 'email' : 'log',
+      });
+    } catch (error) {
+      handleRouteError(error, res, 'Unable to send message.');
     }
   });
 

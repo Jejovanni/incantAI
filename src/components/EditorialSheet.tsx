@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { X, Check, ArrowRight } from 'lucide-react';
+import { submitContactMessage } from '../services/incantApi';
 import { IncantSymbol } from './BrandMark';
 import { InfoSheetTopic } from './Footer';
 
@@ -57,14 +58,18 @@ export function EditorialSheet({
   onLaunchWorkspace,
 }: EditorialSheetProps) {
   const [email, setEmail] = useState('');
+  const [message, setMessage] = useState('');
   const [note, setNote] = useState('');
   const [error, setError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
     setEmail('');
+    setMessage('');
     setNote('');
     setError('');
+    setSubmitting(false);
     setSubmitted(false);
   }, [sheet]);
 
@@ -79,22 +84,39 @@ export function EditorialSheet({
 
   if (!sheet) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const trimmed = email.trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
       setError('Please enter a valid email address.');
       return;
     }
+
+    if (sheet.type === 'info' && sheet.topic === 'contact') {
+      const trimmedMsg = message.trim();
+      if (trimmedMsg.length < 5) {
+        setError('Please include a short message (at least 5 characters).');
+        return;
+      }
+      setError('');
+      setSubmitting(true);
+      try {
+        await submitContactMessage({ email: trimmed, message: trimmedMsg });
+        setSubmitted(true);
+      } catch (err) {
+        setError(
+          err instanceof Error
+            ? err.message
+            : 'Unable to send your message right now.'
+        );
+      } finally {
+        setSubmitting(false);
+      }
+      return;
+    }
+
     setError('');
     setSubmitted(true);
-    if (sheet.type === 'info' && sheet.topic === 'contact') {
-      const subject = encodeURIComponent('INCANT Inquiry');
-      const body = encodeURIComponent(
-        `Hi,\n\nI'd like to get in touch regarding INCANT.\n\nReply-to: ${trimmed}\n`
-      );
-      window.location.href = `mailto:jejovanni@gmail.com?subject=${subject}&body=${body}`;
-    }
   };
 
   return (
@@ -276,55 +298,70 @@ export function EditorialSheet({
                 className="pt-4 mt-4 border-t border-obsidian/12 dark:border-parchment/12 space-y-3"
                 noValidate
               >
-                <label
-                  htmlFor="incant-contact-email"
-                  className="block font-mono text-xs text-ash-muted dark:text-ash-soft"
-                >
-                  Leave your email for a studio reply
-                </label>
-                <div className="flex flex-col sm:flex-row gap-2.5">
+                <div>
+                  <label
+                    htmlFor="incant-contact-email"
+                    className="block font-mono text-xs text-ash-muted dark:text-ash-soft mb-1.5"
+                  >
+                    Your email
+                  </label>
                   <input
                     id="incant-contact-email"
                     type="email"
                     value={email}
+                    disabled={submitting}
                     onChange={(e) => {
                       setEmail(e.target.value);
                       if (error) setError('');
                     }}
                     placeholder="you@organization.com"
-                    className="flex-1 px-3.5 py-2.5 text-sm bg-parchment-elevated dark:bg-obsidian-elevated border border-obsidian/18 dark:border-parchment/18 rounded-sm"
+                    className="w-full px-3.5 py-2.5 text-sm bg-parchment-elevated dark:bg-obsidian-elevated border border-obsidian/18 dark:border-parchment/18 rounded-sm disabled:opacity-60"
                   />
-                  <button
-                    type="submit"
-                    className="px-4 py-2.5 text-sm font-medium bg-obsidian text-parchment dark:bg-parchment dark:text-obsidian rounded-sm cursor-pointer whitespace-nowrap"
-                  >
-                    Send note
-                  </button>
                 </div>
+
+                <div>
+                  <label
+                    htmlFor="incant-contact-message"
+                    className="block font-mono text-xs text-ash-muted dark:text-ash-soft mb-1.5"
+                  >
+                    Your message
+                  </label>
+                  <textarea
+                    id="incant-contact-message"
+                    rows={3}
+                    value={message}
+                    disabled={submitting}
+                    onChange={(e) => {
+                      setMessage(e.target.value);
+                      if (error) setError('');
+                    }}
+                    placeholder="Share feedback, questions, or partnership inquiries..."
+                    className="w-full px-3.5 py-2.5 text-sm bg-parchment-elevated dark:bg-obsidian-elevated border border-obsidian/18 dark:border-parchment/18 rounded-sm disabled:opacity-60"
+                  />
+                </div>
+
                 {error && (
                   <p className="font-mono text-xs text-gold-deep dark:text-gold">
                     {error}
                   </p>
                 )}
+
+                <div className="flex justify-end">
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="px-4 py-2.5 text-sm font-medium bg-obsidian text-parchment dark:bg-parchment dark:text-obsidian rounded-sm cursor-pointer whitespace-nowrap disabled:opacity-60"
+                  >
+                    {submitting ? 'Sending...' : 'Send message'}
+                  </button>
+                </div>
               </form>
             )}
 
             {sheet.topic === 'contact' && submitted && (
-              <div className="pt-4 mt-4 border-t border-obsidian/12 dark:border-parchment/12 space-y-1.5 font-mono text-xs text-sage-deep dark:text-sage">
-                <div className="flex items-center gap-2">
-                  <Check className="w-4 h-4" />
-                  Opening your email client to contact jejovanni@gmail.com.
-                </div>
-                <p className="text-ash-muted dark:text-ash-soft pl-6">
-                  If nothing opened, write directly to{' '}
-                  <a
-                    href={`mailto:jejovanni@gmail.com?subject=${encodeURIComponent('INCANT Inquiry')}&body=${encodeURIComponent(`Reply-to: ${email}\n`)}`}
-                    className="underline hover:text-obsidian dark:hover:text-parchment"
-                  >
-                    jejovanni@gmail.com
-                  </a>
-                  .
-                </p>
+              <div className="pt-4 mt-4 border-t border-obsidian/12 dark:border-parchment/12 flex items-center gap-2 font-mono text-xs text-sage-deep dark:text-sage">
+                <Check className="w-4 h-4" />
+                Message sent — thank you. We’ll reply to {email}.
               </div>
             )}
 

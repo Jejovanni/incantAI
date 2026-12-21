@@ -14,7 +14,10 @@ import {
   RotateCcw,
   X,
 } from 'lucide-react';
-import { serializeInstructionToMarkdown } from '../../services/incantApi';
+import {
+  serializeInstructionToMarkdown,
+  submitFeedback,
+} from '../../services/incantApi';
 import type {
   AIDestination,
   AssumptionItem,
@@ -91,6 +94,8 @@ export function TranslationResultView({
   const [compareVersionNumber, setCompareVersionNumber] = useState<number | null>(null);
   const [editingAssumptionId, setEditingAssumptionId] = useState<string | null>(null);
   const [assumptionDraft, setAssumptionDraft] = useState('');
+  const [feedbackRating, setFeedbackRating] = useState<'better' | 'same' | 'worse' | null>(null);
+  const [feedbackSending, setFeedbackSending] = useState(false);
 
   const activeVersion = useMemo(
     () =>
@@ -522,6 +527,56 @@ export function TranslationResultView({
               ))}
             </div>
           </section>
+
+          {/* Quiet 1-click beta feedback */}
+          <div className="px-4 py-3 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-primary)]/45 flex flex-wrap items-center justify-between gap-3 text-[12.5px]">
+            <span className="text-[var(--text-secondary)]">
+              {feedbackRating
+                ? 'Thanks — your feedback helps improve INCANT.'
+                : 'Better than writing this instruction yourself?'}
+            </span>
+            {!feedbackRating ? (
+              <div className="flex items-center gap-2">
+                {(
+                  [
+                    { rating: 'better', label: 'Yes' },
+                    { rating: 'same', label: 'About the same' },
+                    { rating: 'worse', label: 'Not quite' },
+                  ] as const
+                ).map((item) => (
+                  <button
+                    key={item.rating}
+                    type="button"
+                    disabled={feedbackSending}
+                    onClick={async () => {
+                      setFeedbackSending(true);
+                      setFeedbackRating(item.rating);
+                      try {
+                        await submitFeedback({
+                          rating: item.rating,
+                          destination: activeVersion.destination,
+                          mode: record.mode,
+                          depth: activeVersion.depth,
+                        });
+                      } catch {
+                        // Fail quietly so feedback never disrupts the workspace
+                      } finally {
+                        setFeedbackSending(false);
+                      }
+                    }}
+                    className="px-2.5 py-1 rounded-md border border-[var(--border-hairline)] bg-[var(--surface-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors cursor-pointer disabled:opacity-50"
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <span className="font-mono text-[11.5px] text-[var(--accent-sage-ink)] flex items-center gap-1">
+                <Check className="w-3.5 h-3.5" />
+                <span>Recorded</span>
+              </span>
+            )}
+          </div>
         </div>
 
         {/* Right column: Companion Review Rail */}

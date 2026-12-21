@@ -118,6 +118,26 @@ export async function requestDestinationAdaptation(payload: {
   return postJson<AdaptResponsePayload>('/api/incant/adapt', payload);
 }
 
+export async function submitFeedback(payload: {
+  rating: 'better' | 'same' | 'worse';
+  note?: string;
+  destination?: AIDestination;
+  mode?: ExperienceMode;
+  depth?: TranslationDepth;
+}): Promise<{ ok: boolean }> {
+  return postJson<{ ok: boolean }>('/api/incant/feedback', payload);
+}
+
+export async function submitContactMessage(payload: {
+  email: string;
+  message: string;
+}): Promise<{ ok: boolean; delivered: 'email' | 'log' }> {
+  return postJson<{ ok: boolean; delivered: 'email' | 'log' }>(
+    '/api/incant/contact',
+    payload
+  );
+}
+
 export function serializeInstructionToMarkdown(
   title: string,
   version: TranslationVersion
