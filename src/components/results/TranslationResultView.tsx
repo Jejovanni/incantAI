@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -10,6 +10,7 @@ import {
   Download,
   GitCompare,
   History,
+  MoreHorizontal,
   RefreshCw,
   RotateCcw,
   X,
@@ -96,6 +97,29 @@ export function TranslationResultView({
   const [assumptionDraft, setAssumptionDraft] = useState('');
   const [feedbackRating, setFeedbackRating] = useState<'better' | 'same' | 'worse' | null>(null);
   const [feedbackSending, setFeedbackSending] = useState(false);
+  const [showMoreMenu, setShowMoreMenu] = useState(false);
+  const moreMenuRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!showMoreMenu) return;
+    const onPointerDown = (event: MouseEvent) => {
+      if (
+        moreMenuRef.current &&
+        !moreMenuRef.current.contains(event.target as Node)
+      ) {
+        setShowMoreMenu(false);
+      }
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setShowMoreMenu(false);
+    };
+    document.addEventListener('mousedown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [showMoreMenu]);
 
   const activeVersion = useMemo(
     () =>
@@ -225,24 +249,45 @@ export function TranslationResultView({
             <span>Adapt destination</span>
           </button>
 
-          <button
-            type="button"
-            onClick={handleExportMarkdown}
-            className="h-9 px-3 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-elevated)] text-[12.5px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
-          >
-            <Download className="w-3.5 h-3.5" />
-            <span>Export</span>
-          </button>
+          <div ref={moreMenuRef} className="relative">
+            <button
+              type="button"
+              onClick={() => setShowMoreMenu((v) => !v)}
+              aria-expanded={showMoreMenu}
+              aria-label="More actions"
+              className="h-9 w-9 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors flex items-center justify-center cursor-pointer"
+            >
+              <MoreHorizontal className="w-4 h-4" />
+            </button>
 
-          <button
-            type="button"
-            onClick={onRegenerate}
-            disabled={isBusy}
-            className="h-9 px-3 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-elevated)] text-[12.5px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap disabled:opacity-50"
-          >
-            <RefreshCw className={`w-3.5 h-3.5 ${isBusy ? 'animate-spin' : ''}`} />
-            <span>Regenerate</span>
-          </button>
+            {showMoreMenu && (
+              <div className="absolute right-0 mt-1.5 w-44 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-elevated)] shadow-md py-1 z-30">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowMoreMenu(false);
+                    handleExportMarkdown();
+                  }}
+                  className="w-full px-3.5 py-2 text-left text-[12.5px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-subtle)]/60 flex items-center gap-2 cursor-pointer"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>Export Markdown</span>
+                </button>
+                <button
+                  type="button"
+                  disabled={isBusy}
+                  onClick={() => {
+                    setShowMoreMenu(false);
+                    onRegenerate();
+                  }}
+                  className="w-full px-3.5 py-2 text-left text-[12.5px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-subtle)]/60 flex items-center gap-2 cursor-pointer disabled:opacity-50"
+                >
+                  <RefreshCw className={`w-3.5 h-3.5 ${isBusy ? 'animate-spin' : ''}`} />
+                  <span>Regenerate</span>
+                </button>
+              </div>
+            )}
+          </div>
 
           <button
             type="button"
@@ -270,22 +315,18 @@ export function TranslationResultView({
           <span className="text-[var(--accent-sage-ink)] font-medium">
             {record.primaryDiscipline}
           </span>
-          {record.secondaryDisciplines.length > 0 && (
-            <>
-              <span aria-hidden="true">/</span>
-              <span>{record.secondaryDisciplines.join(', ')}</span>
-            </>
-          )}
           <span aria-hidden="true">·</span>
           <span>{activeVersion.destination}</span>
           <span aria-hidden="true">·</span>
           <span className="capitalize">{activeVersion.depth} depth</span>
-          <span aria-hidden="true">·</span>
-          <span className="font-mono tabular-nums">
-            Version {activeVersion.versionNumber}
-          </span>
-          <span aria-hidden="true">·</span>
-          <span>{record.status}</span>
+          {activeVersion.versionNumber > 1 && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span className="font-mono tabular-nums">
+                Version {activeVersion.versionNumber}
+              </span>
+            </>
+          )}
           {record.projectName && (
             <>
               <span aria-hidden="true">·</span>
@@ -761,28 +802,10 @@ export function TranslationResultView({
                 )}
               </div>
 
-              {/* 2. What was preserved (and any shifts worth checking) */}
-              <div className="pt-6">
-                <h2 className="text-[13.5px] font-medium text-[var(--text-primary)]">
-                  Kept from your request
-                </h2>
-                <p className="mt-1.5 text-[12.5px] leading-relaxed text-[var(--text-secondary)]">
-                  {activeVersion.intentPreservation.summary}
-                </p>
-
-                {activeVersion.intentPreservation.preservedRequirements.length > 0 && (
-                  <ul className="mt-3 space-y-1.5 text-[12.5px] text-[var(--text-secondary)]">
-                    {activeVersion.intentPreservation.preservedRequirements.map((req, idx) => (
-                      <li key={idx} className="flex items-start gap-2">
-                        <Check className="w-3.5 h-3.5 text-[var(--accent-sage-ink)] mt-0.5 shrink-0" />
-                        <span>{req}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-
-                {activeVersion.intentPreservation.materialDifferences.length > 0 && (
-                  <div className="mt-4 p-3 rounded-lg bg-[#C5A66A]/10 border border-[#C5A66A]/35">
+              {/* 2. Material shifts only when present (avoid duplicating instruction requirements) */}
+              {activeVersion.intentPreservation.materialDifferences.length > 0 && (
+                <div className="pt-6">
+                  <div className="p-3 rounded-lg bg-[#C5A66A]/10 border border-[#C5A66A]/35">
                     <div className="text-[11.5px] font-mono text-[var(--accent-gold-ink)] mb-1.5">
                       Needs your attention
                     </div>
@@ -792,8 +815,8 @@ export function TranslationResultView({
                       ))}
                     </ul>
                   </div>
-                )}
-              </div>
+                </div>
+              )}
 
               {/* 3. Optional suggestions (kept separate from requirements) */}
               {activeVersion.recommendations.length > 0 && (

@@ -36,13 +36,21 @@ export function ProcessingState({
 }: ProcessingStateProps) {
   const stages = phase === 'clarify' ? CLARIFY_STAGES : TRANSLATE_STAGES;
   const [activeIndex, setActiveIndex] = useState(0);
+  const [showSlowNotice, setShowSlowNotice] = useState(false);
 
   useEffect(() => {
     setActiveIndex(0);
+    setShowSlowNotice(false);
     const interval = window.setInterval(() => {
       setActiveIndex((prev) => (prev < stages.length - 1 ? prev + 1 : prev));
     }, 1100);
-    return () => window.clearInterval(interval);
+    const slowTimer = window.setTimeout(() => {
+      setShowSlowNotice(true);
+    }, 7000);
+    return () => {
+      window.clearInterval(interval);
+      window.clearTimeout(slowTimer);
+    };
   }, [stages.length, phase]);
 
   return (
@@ -101,6 +109,12 @@ export function ProcessingState({
           );
         })}
       </ol>
+
+      {showSlowNotice && (
+        <p className="mt-6 text-[13px] text-[var(--text-muted)] transition-opacity">
+          Taking a few extra seconds to verify requirements and formatting for {destination}…
+        </p>
+      )}
 
       {onCancel && (
         <div className="mt-10">

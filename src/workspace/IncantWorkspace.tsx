@@ -273,6 +273,15 @@ export function IncantWorkspace({
         project,
         projectFields: submission.projectFields,
       });
+
+      if (plan.questions.length === 0) {
+        await executeTranslation(submission, {
+          reviewedObjective: plan.interpretedObjective,
+          depthOverride: submission.depth,
+        });
+        return;
+      }
+
       trackBetaEvent({
         type: 'clarification_started',
         flowId,

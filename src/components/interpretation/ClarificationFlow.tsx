@@ -249,16 +249,33 @@ export function ClarificationFlow({
                 </button>
               </div>
 
-              <button
-                type="button"
-                onClick={handleNext}
-                className="h-10 px-4 rounded-lg bg-[#171817] text-[#F3F0E8] dark:bg-[#F3F0E8] dark:text-[#171817] text-[13.5px] font-medium flex items-center gap-2 hover:opacity-90 transition-opacity cursor-pointer whitespace-nowrap"
-              >
-                <span>
-                  {currentIndex < totalQuestions - 1 ? 'Next question' : 'Review objective'}
-                </span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
+              <div className="flex flex-wrap items-center gap-3">
+                {currentIndex === totalQuestions - 1 && (
+                  <button
+                    type="button"
+                    onClick={() => setStep('review')}
+                    className="h-10 px-3 rounded-lg text-[12.5px] text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors cursor-pointer whitespace-nowrap"
+                  >
+                    Adjust objective or depth
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={
+                    currentIndex < totalQuestions - 1
+                      ? handleNext
+                      : handleSubmitFinal
+                  }
+                  className="h-10 px-4 rounded-lg bg-[#171817] text-[#F3F0E8] dark:bg-[#F3F0E8] dark:text-[#171817] text-[13.5px] font-medium flex items-center gap-2 hover:opacity-90 transition-opacity cursor-pointer whitespace-nowrap"
+                >
+                  <span>
+                    {currentIndex < totalQuestions - 1
+                      ? 'Next question'
+                      : 'Generate instruction'}
+                  </span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
             </div>
           </div>
         </div>
