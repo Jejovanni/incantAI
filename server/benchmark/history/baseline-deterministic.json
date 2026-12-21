@@ -1,6 +1,6 @@
 {
-  "runId": "deterministic-all-1797624526748",
-  "timestamp": "2026-12-18T20:08:46.748Z",
+  "runId": "deterministic-all-1797854384203",
+  "timestamp": "2026-12-21T11:59:44.203Z",
   "runType": "deterministic",
   "subset": "all",
   "model": "deterministic-stub",
@@ -146,7 +146,7 @@
         "output_format"
       ],
       "adaptationApplied": false,
-      "durationMs": 3
+      "durationMs": 2
     },
     {
       "fixtureId": "core-resignation-letter",
@@ -214,7 +214,7 @@
         "output_format"
       ],
       "adaptationApplied": false,
-      "durationMs": 1
+      "durationMs": 0
     },
     {
       "fixtureId": "core-nigeria-food-prices",
@@ -282,7 +282,7 @@
         "output_format"
       ],
       "adaptationApplied": false,
-      "durationMs": 0
+      "durationMs": 1
     },
     {
       "fixtureId": "core-hair-instagram-marketing",
@@ -350,7 +350,7 @@
         "output_format"
       ],
       "adaptationApplied": false,
-      "durationMs": 0
+      "durationMs": 1
     },
     {
       "fixtureId": "core-calculus-beginner",
@@ -418,7 +418,7 @@
         "output_format"
       ],
       "adaptationApplied": false,
-      "durationMs": 0
+      "durationMs": 1
     },
     {
       "fixtureId": "core-sales-data-analysis",
@@ -690,7 +690,7 @@
         "output_format"
       ],
       "adaptationApplied": false,
-      "durationMs": 1
+      "durationMs": 0
     },
     {
       "fixtureId": "adv-keyword-overlap-req-assumption",
@@ -1032,7 +1032,7 @@
         "output_format"
       ],
       "adaptationApplied": false,
-      "durationMs": 0
+      "durationMs": 1
     },
     {
       "fixtureId": "adv-explicit-prohibition",
@@ -1100,7 +1100,7 @@
         "output_format"
       ],
       "adaptationApplied": false,
-      "durationMs": 1
+      "durationMs": 0
     },
     {
       "fixtureId": "adv-no-technical-details",
@@ -1168,7 +1168,7 @@
         "output_format"
       ],
       "adaptationApplied": false,
-      "durationMs": 0
+      "durationMs": 1
     },
     {
       "fixtureId": "adv-short-ambiguous-deep",
@@ -1304,7 +1304,7 @@
         "output_format"
       ],
       "adaptationApplied": false,
-      "durationMs": 1
+      "durationMs": 0
     },
     {
       "fixtureId": "adv-creative-with-tech-terms",
