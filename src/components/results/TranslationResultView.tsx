@@ -387,6 +387,21 @@ export function TranslationResultView({
                 </span>
               </button>
             )}
+
+            {activeVersion.terminology.length > 0 && (
+              <button
+                type="button"
+                onClick={() => setActiveTab('glossary')}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[var(--surface-primary)] border border-[var(--border-hairline)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors cursor-pointer"
+              >
+                <span className="tabular-nums font-mono text-[11.5px]">
+                  {activeVersion.terminology.length}
+                </span>
+                <span>
+                  domain term{activeVersion.terminology.length === 1 ? '' : 's'} explained
+                </span>
+              </button>
+            )}
           </div>
 
           <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[12.5px]">

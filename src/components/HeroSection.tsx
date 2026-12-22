@@ -263,9 +263,10 @@ export function HeroSection({
               </span>
             </h1>
 
-            <p className="mt-6 text-[15.5px] sm:text-[17px] leading-[1.6] text-[#F3F0E8]/80 max-w-[44ch]">
-              Turn ordinary thoughts into structured, AI-ready instructions that
-              preserve your real intent—without prompt guesswork.
+            <p className="mt-6 text-[15.5px] sm:text-[17px] leading-[1.6] text-[#F3F0E8]/80 max-w-[46ch]">
+              Turn ordinary thoughts into specialist-grade AI instructions—with
+              the right domain framing and terminology, without needing to know
+              the jargon first.
             </p>
 
             <div className="mt-8 sm:mt-9 flex flex-wrap items-center gap-4">
