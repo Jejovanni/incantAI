@@ -1,6 +1,19 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Copy, Check, ArrowRight, RotateCcw, ChevronDown } from 'lucide-react';
+import {
+  Copy,
+  Check,
+  ArrowRight,
+  RotateCcw,
+  ChevronDown,
+  Loader2,
+} from 'lucide-react';
 import { IncantSymbol } from './BrandMark';
+import {
+  requestClarificationPlan,
+  requestTranslation,
+  type TranslateResponsePayload,
+} from '../services/incantApi';
+import type { AIDestination, ClarificationQuestion } from '../types/incant';
 import {
   DESTINATIONS,
   DestinationId,
@@ -10,6 +23,60 @@ import {
   formatInstructionForDestination,
   interpretCustomThought,
 } from '../data/incantData';
+
+function toApiDestination(dest: DestinationId): AIDestination {
+  return dest === 'Gemini' ? 'Gemini / Google AI Studio' : dest;
+}
+
+function parseBulletLines(content: string): string[] {
+  return content
+    .split('\n')
+    .map((line) => line.trim().replace(/^[-*•]\s+/, '').trim())
+    .filter(
+      (line) =>
+        line.length > 0 && !/^none\s+explicitly\s+stated\.?$/i.test(line)
+    );
+}
+
+function mapLiveResponseToStudioTranslation(
+  originalRequest: string,
+  res: TranslateResponsePayload,
+  recommendedDestination: DestinationId
+): StudioTranslation {
+  const formattedSections = res.sections
+    .map((section) => `## ${section.title}\n${section.content.trim()}`)
+    .join('\n\n');
+
+  const constraintsSection = res.sections.find(
+    (s) => s.id === 'constraints' || /constraint/i.test(s.title)
+  );
+  const constraints = constraintsSection
+    ? parseBulletLines(constraintsSection.content)
+    : [];
+
+  return {
+    id: 'live-custom',
+    title: res.title,
+    originalRequest,
+    detectedDiscipline: res.primaryDiscipline,
+    secondaryContext:
+      res.secondaryDisciplines.length > 0
+        ? res.secondaryDisciplines.join(' · ')
+        : 'Live Translation',
+    interpretedObjective: res.interpretedObjective,
+    quickInstruction: formattedSections,
+    deepInstruction: formattedSections,
+    requirements: res.intentPreservation.preservedRequirements,
+    constraints,
+    assumptions: res.assumptions.map((a) => a.statement),
+    terminology: res.terminology.map((t) => ({
+      term: t.term,
+      fromPhrase: t.whyItMatters,
+      definition: t.definition,
+    })),
+    recommendedDestination,
+  };
+}
 
 interface ProductPreviewSectionProps {
   externalPresetId: string | null;
@@ -48,6 +115,12 @@ export function ProductPreviewSection({
   const [includeAssumptions, setIncludeAssumptions] = useState<boolean>(true);
   const [selectedTermIndex, setSelectedTermIndex] = useState<number>(0);
   const [isTranslating, setIsTranslating] = useState<boolean>(false);
+  const [isLiveLoading, setIsLiveLoading] = useState<boolean>(false);
+  const [isLiveOutput, setIsLiveOutput] = useState<boolean>(false);
+  const [liveNotice, setLiveNotice] = useState<string | null>(null);
+  const [liveQuestions, setLiveQuestions] = useState<ClarificationQuestion[]>([]);
+  const [liveAnswers, setLiveAnswers] = useState<Record<string, string>>({});
+  const [pendingLiveRequest, setPendingLiveRequest] = useState<string>('');
   const [copied, setCopied] = useState<boolean>(false);
   const [mobileAccordions, setMobileAccordions] = useState<
     Record<MobileAccordionKey, boolean>
@@ -72,6 +145,10 @@ export function ProductPreviewSection({
       setDraftRequest(found.originalRequest);
       setDestination(found.recommendedDestination);
       setSelectedTermIndex(0);
+      setIsLiveOutput(false);
+      setLiveNotice(null);
+      setLiveQuestions([]);
+      setLiveAnswers({});
       triggerResolutionPulse();
     }
   }, [externalPresetId]);
@@ -83,6 +160,10 @@ export function ProductPreviewSection({
     setDraftRequest(externalCustomThought);
     setDestination(interpreted.recommendedDestination);
     setSelectedTermIndex(0);
+    setIsLiveOutput(false);
+    setLiveNotice(null);
+    setLiveQuestions([]);
+    setLiveAnswers({});
     triggerResolutionPulse();
   }, [externalCustomThought]);
 
@@ -101,14 +182,65 @@ export function ProductPreviewSection({
     setDraftRequest(preset.originalRequest);
     setDestination(preset.recommendedDestination);
     setSelectedTermIndex(0);
+    setIsLiveOutput(false);
+    setLiveNotice(null);
+    setLiveQuestions([]);
+    setLiveAnswers({});
+    setPendingLiveRequest('');
     setCopied(false);
     triggerResolutionPulse();
   };
 
-  const handleTranslateCustom = (e: React.FormEvent<HTMLFormElement>) => {
+  const runLiveTranslation = async (
+    requestText: string,
+    clarifications?: { question: string; answer: string }[]
+  ) => {
+    setIsLiveLoading(true);
+    setLiveNotice(null);
+    setCopied(false);
+
+    try {
+      const res = await requestTranslation({
+        requestText,
+        mode,
+        depth: mode === 'deep' ? 'detailed' : 'standard',
+        destination: toApiDestination(destination),
+        clarifications,
+      });
+      const mapped = mapLiveResponseToStudioTranslation(
+        requestText,
+        res,
+        destination
+      );
+      setTranslation(mapped);
+      setSelectedTermIndex(0);
+      setIsLiveOutput(true);
+      setLiveQuestions([]);
+      setLiveAnswers({});
+      setPendingLiveRequest('');
+      triggerResolutionPulse();
+    } catch {
+      const interpreted = interpretCustomThought(requestText);
+      setTranslation(interpreted);
+      setDestination(interpreted.recommendedDestination);
+      setSelectedTermIndex(0);
+      setIsLiveOutput(false);
+      setLiveQuestions([]);
+      setLiveNotice(
+        'Showing offline preview — live engine is temporarily busy.'
+      );
+      triggerResolutionPulse();
+    } finally {
+      setIsLiveLoading(false);
+    }
+  };
+
+  const handleTranslateCustom = async (
+    e: React.FormEvent<HTMLFormElement>
+  ) => {
     e.preventDefault();
     const trimmed = draftRequest.trim();
-    if (!trimmed) return;
+    if (!trimmed || isLiveLoading) return;
 
     const matchingPreset = STUDIO_PRESETS.find(
       (p) => p.originalRequest.toLowerCase() === trimmed.toLowerCase()
@@ -118,12 +250,37 @@ export function ProductPreviewSection({
       return;
     }
 
-    const interpreted = interpretCustomThought(trimmed);
-    setTranslation(interpreted);
-    setDestination(interpreted.recommendedDestination);
-    setSelectedTermIndex(0);
+    setLiveNotice(null);
     setCopied(false);
-    triggerResolutionPulse();
+
+    if (mode === 'deep') {
+      setIsLiveLoading(true);
+      try {
+        const plan = await requestClarificationPlan({ requestText: trimmed });
+        if (plan.questions.length > 0) {
+          setLiveQuestions(plan.questions);
+          setLiveAnswers({});
+          setPendingLiveRequest(trimmed);
+          setIsLiveLoading(false);
+          return;
+        }
+      } catch {
+        // Fall through to translation attempt (which falls back offline if needed)
+      }
+      await runLiveTranslation(trimmed);
+      return;
+    }
+
+    await runLiveTranslation(trimmed);
+  };
+
+  const handleSubmitLiveAnswers = async () => {
+    const requestText = pendingLiveRequest || draftRequest.trim();
+    if (!requestText || isLiveLoading) return;
+    const clarifications = liveQuestions
+      .map((q) => ({ question: q.question, answer: liveAnswers[q.id] || '' }))
+      .filter((item) => item.answer.trim().length > 0);
+    await runLiveTranslation(requestText, clarifications);
   };
 
   const generatedInstruction = formatInstructionForDestination(
@@ -165,7 +322,7 @@ export function ProductPreviewSection({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-end mb-11 sm:mb-14">
           <div className="lg:col-span-7">
             <p className="font-mono text-xs tracking-[0.06em] text-sage-deep dark:text-sage mb-4">
-              Interactive product preview
+              Live demo · Try your own idea
             </p>
             <h2 className="font-display text-[clamp(1.85rem,3.9vw,3.4rem)] leading-[1.14] tracking-[0.01em] text-obsidian dark:text-parchment">
               Inside the INCANT workspace.
@@ -173,9 +330,9 @@ export function ProductPreviewSection({
           </div>
           <div className="lg:col-span-5">
             <p className="text-base leading-[1.65] text-ash-muted dark:text-ash-soft max-w-md">
-              Select a scenario or type your own thought below. Adjust depth,
-              switch destinations, toggle assumptions and inspect how ordinary
-              language resolves into structured precision.
+              Browse curated examples instantaneously, or type your own idea
+              below to run INCANT’s live translation engine across Quick and
+              Deep modes.
             </p>
           </div>
         </div>
@@ -289,8 +446,10 @@ export function ProductPreviewSection({
                   >
                     Original request
                   </label>
-                  <span className="font-mono text-[11px] text-ash-muted dark:text-ash-soft">
-                    Editable · Local preview
+                  <span className="font-mono text-[11px] text-sage-deep dark:text-sage">
+                    {isLiveOutput
+                      ? 'Live output'
+                      : 'Live engine · Try your own idea'}
                   </span>
                 </div>
                 <textarea
@@ -298,25 +457,125 @@ export function ProductPreviewSection({
                   id="incant-original-request"
                   rows={3}
                   value={draftRequest}
+                  disabled={isLiveLoading}
                   onChange={(e) => setDraftRequest(e.target.value)}
                   placeholder="Describe what you want in plain language..."
-                  className="w-full p-3.5 text-sm sm:text-[0.95rem] leading-relaxed bg-parchment-elevated dark:bg-obsidian-elevated text-obsidian dark:text-parchment border border-obsidian/16 dark:border-parchment/16 focus:border-obsidian dark:focus:border-parchment rounded-sm resize-none"
+                  className="w-full p-3.5 text-sm sm:text-[0.95rem] leading-relaxed bg-parchment-elevated dark:bg-obsidian-elevated text-obsidian dark:text-parchment border border-obsidian/16 dark:border-parchment/16 focus:border-obsidian dark:focus:border-parchment rounded-sm resize-none disabled:opacity-60"
                 />
                 <div className="mt-3 flex items-center justify-between gap-3">
                   <span className="font-mono text-[11px] text-ash-muted dark:text-ash-soft">
-                    {isDirty
-                      ? 'Unsaved edits — translate to update'
-                      : 'Intent synchronized'}
+                    {isLiveLoading
+                      ? mode === 'deep'
+                        ? 'Checking if details are missing…'
+                        : 'Translating live with INCANT…'
+                      : liveNotice
+                        ? liveNotice
+                        : isDirty
+                          ? 'Unsaved edits — translate live to update'
+                          : isLiveOutput
+                            ? 'Translated by live engine'
+                            : 'Curated example · instant switch'}
                   </span>
                   <button
                     type="submit"
-                    disabled={!draftRequest.trim()}
+                    disabled={!draftRequest.trim() || isLiveLoading}
                     className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium bg-obsidian text-parchment dark:bg-parchment dark:text-obsidian disabled:opacity-40 hover:opacity-88 transition-opacity rounded-sm cursor-pointer whitespace-nowrap"
                   >
-                    Translate intent
-                    <ArrowRight className="w-3.5 h-3.5" />
+                    {isLiveLoading ? (
+                      <>
+                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                        <span>Working…</span>
+                      </>
+                    ) : (
+                      <>
+                        <span>Translate live</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </>
+                    )}
                   </button>
                 </div>
+
+                {/* Inline Deep-mode follow-up questions */}
+                {liveQuestions.length > 0 && (
+                  <div className="mt-4 p-4 border border-sage-deep/30 dark:border-sage/35 bg-sage/[0.06] dark:bg-sage/[0.05] space-y-4">
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="font-mono text-[11px] text-sage-deep dark:text-sage">
+                        Follow-up questions ({liveQuestions.length})
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setLiveQuestions([]);
+                          setLiveAnswers({});
+                        }}
+                        className="font-mono text-[11px] text-ash-muted dark:text-ash-soft hover:text-obsidian dark:hover:text-parchment cursor-pointer"
+                      >
+                        Dismiss
+                      </button>
+                    </div>
+
+                    <div className="space-y-3.5">
+                      {liveQuestions.map((q) => (
+                        <div key={q.id} className="space-y-1.5">
+                          <p className="text-xs sm:text-[13px] font-medium text-obsidian dark:text-parchment">
+                            {q.question}
+                          </p>
+                          <div className="flex flex-wrap gap-1.5">
+                            {q.options.map((opt) => {
+                              const active = liveAnswers[q.id] === opt;
+                              return (
+                                <button
+                                  key={opt}
+                                  type="button"
+                                  onClick={() =>
+                                    setLiveAnswers((prev) => ({
+                                      ...prev,
+                                      [q.id]: opt,
+                                    }))
+                                  }
+                                  className={`px-2.5 py-1 text-[11.5px] rounded-sm border transition-colors cursor-pointer ${
+                                    active
+                                      ? 'bg-obsidian text-parchment border-obsidian dark:bg-parchment dark:text-obsidian dark:border-parchment font-medium'
+                                      : 'border-obsidian/16 dark:border-parchment/18 bg-parchment-elevated dark:bg-obsidian-elevated text-obsidian/85 dark:text-parchment/85 hover:border-obsidian/45 dark:hover:border-parchment/45'
+                                  }`}
+                                >
+                                  {opt}
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="pt-2 border-t border-obsidian/10 dark:border-parchment/10 flex flex-wrap items-center justify-between gap-2.5">
+                      <button
+                        type="button"
+                        disabled={isLiveLoading}
+                        onClick={handleSubmitLiveAnswers}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium bg-obsidian text-parchment dark:bg-parchment dark:text-obsidian rounded-sm cursor-pointer disabled:opacity-50"
+                      >
+                        <span>Generate with answers</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </button>
+
+                      {onOpenFullWorkspace && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            onOpenFullWorkspace({
+                              prompt: pendingLiveRequest || draftRequest.trim(),
+                              mode: 'deep',
+                            })
+                          }
+                          className="font-mono text-[11px] text-ash-muted dark:text-ash-soft hover:text-obsidian dark:hover:text-parchment underline underline-offset-4 cursor-pointer"
+                        >
+                          Continue in full workspace
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                )}
               </form>
 
               {/* 2. Detected Discipline & 3. Interpreted Objective */}
@@ -575,19 +834,25 @@ export function ProductPreviewSection({
                       mobileAccordions.constraints ? 'block mt-3.5' : 'hidden'
                     } lg:block lg:mt-0`}
                   >
-                    <ul className="space-y-2 text-xs sm:text-[13px] leading-relaxed text-obsidian/88 dark:text-parchment/88">
-                      {translation.constraints.map((con) => (
-                        <li key={con} className="flex items-start gap-2.5">
-                          <span
-                            aria-hidden="true"
-                            className="font-mono text-gold-deep dark:text-gold"
-                          >
-                            /
-                          </span>
-                          <span>{con}</span>
-                        </li>
-                      ))}
-                    </ul>
+                    {translation.constraints.length === 0 ? (
+                      <p className="text-xs sm:text-[13px] text-ash-muted dark:text-ash-soft">
+                        None explicitly stated.
+                      </p>
+                    ) : (
+                      <ul className="space-y-2 text-xs sm:text-[13px] leading-relaxed text-obsidian/88 dark:text-parchment/88">
+                        {translation.constraints.map((con) => (
+                          <li key={con} className="flex items-start gap-2.5">
+                            <span
+                              aria-hidden="true"
+                              className="font-mono text-gold-deep dark:text-gold"
+                            >
+                              /
+                            </span>
+                            <span>{con}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
                 </div>
               </div>

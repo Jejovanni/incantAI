@@ -1,11 +1,20 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { ArrowRight } from 'lucide-react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
+import { ArrowRight, Pause, Play } from 'lucide-react';
 import { IncantSymbol } from './BrandMark';
 import {
   HERO_TRANSFORMATIONS,
   HeroTransformation,
   PhraseMapping,
 } from '../data/incantData';
+
+const HERO_PLACEHOLDERS = [
+  'Try: Promote my hair business on Instagram',
+  'Try: Build a simple budgeting app for students',
+  'Try: Explain calculus to me like a beginner',
+  'Try: Why do food prices keep rising in Nigeria?',
+];
+
+type TypingPhase = 'input' | 'pause' | 'output' | 'hold';
 
 interface HeroSectionProps {
   onTryIncant: () => void;
@@ -18,9 +27,117 @@ export function HeroSection({
 }: HeroSectionProps) {
   const [activeIndex, setActiveIndex] = useState<number>(0);
   const [openClauseIndex, setOpenClauseIndex] = useState<number | null>(null);
+  const [heroInput, setHeroInput] = useState<string>('');
+  const [placeholderIndex, setPlaceholderIndex] = useState<number>(0);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState<boolean>(false);
+  const [isPlaying, setIsPlaying] = useState<boolean>(true);
+  const [isHoverPaused, setIsHoverPaused] = useState<boolean>(false);
+  const [phase, setPhase] = useState<TypingPhase>('input');
+  const [typedInputChars, setTypedInputChars] = useState<number>(0);
+  const [typedOutputWords, setTypedOutputWords] = useState<number>(0);
   const popoverGroupRef = useRef<HTMLDivElement | null>(null);
 
   const current: HeroTransformation = HERO_TRANSFORMATIONS[activeIndex];
+  const outputWords = useMemo(
+    () => current.translation.split(/\s+/).filter(Boolean),
+    [current.translation]
+  );
+
+  // Respect prefers-reduced-motion
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const apply = (reduced: boolean) => {
+      setPrefersReducedMotion(reduced);
+      if (reduced) {
+        setIsPlaying(false);
+        setPhase('hold');
+      }
+    };
+    apply(mq.matches);
+    const onChange = (e: MediaQueryListEvent) => apply(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  // Gentle cycling placeholder inside hero input bar
+  useEffect(() => {
+    if (prefersReducedMotion || heroInput.length > 0) return;
+    const timer = window.setInterval(() => {
+      setPlaceholderIndex((prev) => (prev + 1) % HERO_PLACEHOLDERS.length);
+    }, 3500);
+    return () => window.clearInterval(timer);
+  }, [prefersReducedMotion, heroInput.length]);
+
+  const snapToComplete = () => {
+    setTypedInputChars(current.originalThought.length);
+    setTypedOutputWords(outputWords.length);
+    setPhase('hold');
+  };
+
+  // Looped two-beat typing choreography
+  const isAnimating =
+    isPlaying && !isHoverPaused && openClauseIndex === null && !prefersReducedMotion;
+
+  useEffect(() => {
+    if (!isAnimating) return;
+
+    let timer: number | undefined;
+
+    if (phase === 'input') {
+      if (typedInputChars < current.originalThought.length) {
+        timer = window.setTimeout(() => {
+          setTypedInputChars((c) => c + 1);
+        }, 24);
+      } else {
+        timer = window.setTimeout(() => {
+          setPhase('pause');
+        }, 80);
+      }
+    } else if (phase === 'pause') {
+      timer = window.setTimeout(() => {
+        setPhase('output');
+      }, 420);
+    } else if (phase === 'output') {
+      if (typedOutputWords < outputWords.length) {
+        timer = window.setTimeout(() => {
+          setTypedOutputWords((w) => w + 1);
+        }, 42);
+      } else {
+        timer = window.setTimeout(() => {
+          setPhase('hold');
+        }, 100);
+      }
+    } else if (phase === 'hold') {
+      timer = window.setTimeout(() => {
+        setActiveIndex((prev) => (prev + 1) % HERO_TRANSFORMATIONS.length);
+        setTypedInputChars(0);
+        setTypedOutputWords(0);
+        setPhase('input');
+      }, 3800);
+    }
+
+    return () => {
+      if (timer !== undefined) window.clearTimeout(timer);
+    };
+  }, [
+    isAnimating,
+    phase,
+    typedInputChars,
+    typedOutputWords,
+    current.originalThought.length,
+    outputWords.length,
+  ]);
+
+  // Snap to full text whenever paused/hovered/reduced-motion so users never wait
+  const showFullText =
+    prefersReducedMotion || !isPlaying || isHoverPaused || openClauseIndex !== null;
+  const visibleInputText = showFullText
+    ? current.originalThought
+    : current.originalThought.slice(0, typedInputChars);
+  const visibleOutputText = showFullText
+    ? current.translation
+    : outputWords.slice(0, typedOutputWords).join(' ');
 
   useEffect(() => {
     const handlePointerDown = (event: MouseEvent) => {
@@ -47,6 +164,26 @@ export function HeroSection({
   const handleSelectExample = (nextIndex: number) => {
     setActiveIndex(nextIndex);
     setOpenClauseIndex(null);
+    setIsPlaying(false);
+    const nextItem = HERO_TRANSFORMATIONS[nextIndex];
+    setTypedInputChars(nextItem.originalThought.length);
+    setTypedOutputWords(nextItem.translation.split(/\s+/).filter(Boolean).length);
+    setPhase('hold');
+  };
+
+  const handleTogglePlay = () => {
+    if (prefersReducedMotion) return;
+    setIsPlaying((prev) => {
+      const next = !prev;
+      if (next) {
+        setTypedInputChars(0);
+        setTypedOutputWords(0);
+        setPhase('input');
+      } else {
+        snapToComplete();
+      }
+      return next;
+    });
   };
 
   const categoryAccent = (category: PhraseMapping['category']): string => {
@@ -269,27 +406,76 @@ export function HeroSection({
               the jargon first.
             </p>
 
-            <div className="mt-8 sm:mt-9 flex flex-wrap items-center gap-4">
-              <button
-                type="button"
-                onClick={() => onTryIncant()}
-                className="inline-flex items-center gap-2.5 px-6 py-3 text-sm font-medium bg-[#F3F0E8] text-[#171817] hover:bg-white transition-colors rounded-sm whitespace-nowrap cursor-pointer"
+            <div className="mt-8 sm:mt-9 max-w-[600px]">
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  const trimmed = heroInput.trim();
+                  if (trimmed) {
+                    onOpenInWorkspace(trimmed);
+                  } else {
+                    onTryIncant();
+                  }
+                }}
+                className="flex flex-col sm:flex-row gap-2.5 p-1.5 rounded-sm bg-[#171817]/65 backdrop-blur-md border border-[#F3F0E8]/24 focus-within:border-[#F3F0E8]/60 transition-colors"
               >
-                <span>Start translating</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
+                <input
+                  type="text"
+                  value={heroInput}
+                  onChange={(e) => setHeroInput(e.target.value)}
+                  aria-label="Enter an ordinary request to translate"
+                  placeholder={HERO_PLACEHOLDERS[placeholderIndex]}
+                  className="flex-1 bg-transparent px-3.5 py-2.5 text-sm text-[#F3F0E8] placeholder:text-[#F3F0E8]/55 focus:outline-none min-w-0"
+                />
+                <button
+                  type="submit"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium bg-[#F3F0E8] text-[#171817] hover:bg-white transition-colors rounded-sm whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <span>Translate</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </form>
 
-              <a
-                href="#hero-example"
-                className="inline-flex items-center gap-2 px-4 py-3 text-sm text-[#F3F0E8]/88 border border-[#F3F0E8]/28 hover:border-[#F3F0E8]/65 rounded-sm transition-colors whitespace-nowrap"
-              >
-                See an example
-              </a>
-
-              <span className="font-mono text-[11.5px] text-[#F3F0E8]/65 sm:ml-1">
-                Open beta · No signup
-              </span>
+              <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
+                <a
+                  href="#studio"
+                  className="text-xs font-mono text-[#F3F0E8]/85 hover:text-[#F3F0E8] underline underline-offset-4 decoration-[#F3F0E8]/45 hover:decoration-[#F3F0E8] transition-colors"
+                >
+                  Try live demo below
+                </a>
+                <a
+                  href="#hero-example"
+                  className="text-xs font-mono text-[#F3F0E8]/72 hover:text-[#F3F0E8] transition-colors"
+                >
+                  See examples ↓
+                </a>
+                <span className="font-mono text-[11.5px] text-[#F3F0E8]/60">
+                  Open beta · No signup
+                </span>
+              </div>
             </div>
+
+            {/* Compact 3-point mechanism strip */}
+            <ul className="mt-8 pt-6 border-t border-[#F3F0E8]/14 grid grid-cols-1 sm:grid-cols-3 gap-x-6 gap-y-2.5 text-[12px] font-mono text-[#F3F0E8]/78 max-w-[680px]">
+              <li className="flex items-start gap-2">
+                <span className="text-[#A9B49A] shrink-0" aria-hidden="true">
+                  ·
+                </span>
+                <span>Asks follow-up questions when details are missing</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="text-[#A9B49A] shrink-0" aria-hidden="true">
+                  ·
+                </span>
+                <span>Separates assumptions from requirements</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="text-[#A9B49A] shrink-0" aria-hidden="true">
+                  ·
+                </span>
+                <span>Adds &amp; explains domain terms</span>
+              </li>
+            </ul>
           </div>
         </div>
       </div>
@@ -328,13 +514,47 @@ export function HeroSection({
               })}
             </div>
 
-            <span className="font-mono text-xs text-ash-muted dark:text-ash-soft hidden sm:inline">
-              {current.discipline}
-            </span>
+            <div className="flex items-center gap-3 shrink-0">
+              <span className="font-mono text-xs text-ash-muted dark:text-ash-soft hidden md:inline">
+                {current.discipline}
+              </span>
+              {!prefersReducedMotion && (
+                <button
+                  type="button"
+                  onClick={handleTogglePlay}
+                  aria-label={isPlaying ? 'Pause typing animation' : 'Play typing animation'}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 font-mono text-[11px] border border-obsidian/14 dark:border-parchment/14 text-ash-muted dark:text-ash-soft hover:text-obsidian dark:hover:text-parchment hover:border-obsidian/40 dark:hover:border-parchment/40 rounded-sm transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  {isPlaying ? (
+                    <>
+                      <Pause className="w-3 h-3" />
+                      <span>Pause</span>
+                    </>
+                  ) : (
+                    <>
+                      <Play className="w-3 h-3" />
+                      <span>Play</span>
+                    </>
+                  )}
+                </button>
+              )}
+            </div>
           </div>
 
           {/* Architectural Two-Stage Folio */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 border-x border-b border-obsidian/14 dark:border-parchment/14 bg-parchment-elevated dark:bg-obsidian-elevated">
+          <div
+            onMouseEnter={() => setIsHoverPaused(true)}
+            onMouseLeave={() => {
+              if (openClauseIndex === null) setIsHoverPaused(false);
+            }}
+            onFocusCapture={() => setIsHoverPaused(true)}
+            onBlurCapture={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget as Node)) {
+                setIsHoverPaused(false);
+              }
+            }}
+            className="grid grid-cols-1 lg:grid-cols-12 border-x border-b border-obsidian/14 dark:border-parchment/14 bg-parchment-elevated dark:bg-obsidian-elevated"
+          >
             {/* Left: Original Human Thought */}
             <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-obsidian/12 dark:border-parchment/12">
               <div>
@@ -347,9 +567,18 @@ export function HeroSection({
                   </span>
                 </div>
 
-                <blockquote className="font-display text-[clamp(1.5rem,2.4vw,2.25rem)] leading-[1.14] tracking-[0.01em] text-obsidian dark:text-parchment">
-                  “{current.originalThought}”
-                </blockquote>
+                <div className="min-h-[112px] sm:min-h-[128px]">
+                  <blockquote className="font-display text-[clamp(1.5rem,2.4vw,2.25rem)] leading-[1.14] tracking-[0.01em] text-obsidian dark:text-parchment">
+                    “{visibleInputText}
+                    {isAnimating && phase === 'input' && (
+                      <span
+                        aria-hidden="true"
+                        className="inline-block w-[2px] h-[0.88em] bg-obsidian/70 dark:bg-parchment/70 ml-0.5 align-[-0.08em] animate-pulse"
+                      />
+                    )}
+                    {showFullText || phase !== 'input' ? '”' : ''}
+                  </blockquote>
+                </div>
               </div>
 
               <p className="mt-7 pt-4 border-t border-obsidian/10 dark:border-parchment/10 text-xs text-ash-muted dark:text-ash-soft leading-relaxed">
@@ -370,9 +599,17 @@ export function HeroSection({
                   </span>
                 </div>
 
-                <p className="text-lg sm:text-xl lg:text-[1.45rem] leading-[1.48] font-normal text-obsidian dark:text-parchment">
-                  {current.translation}
-                </p>
+                <div className="min-h-[116px] sm:min-h-[124px]">
+                  <p className="text-lg sm:text-xl lg:text-[1.45rem] leading-[1.48] font-normal text-obsidian dark:text-parchment">
+                    {visibleOutputText}
+                    {isAnimating && (phase === 'pause' || phase === 'output') && (
+                      <span
+                        aria-hidden="true"
+                        className="inline-block w-[2px] h-[0.92em] bg-sage-deep dark:bg-sage ml-1 align-[-0.12em] animate-pulse"
+                      />
+                    )}
+                  </p>
+                </div>
 
                 {/* Compact Clause-Inspection Popover Triggers */}
                 <div

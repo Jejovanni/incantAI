@@ -170,6 +170,61 @@ export const HERO_TRANSFORMATIONS: HeroTransformation[] = [
     destination: 'ChatGPT',
     studioPresetId: 'brand-packaging',
   },
+  {
+    id: 'instagram-marketing',
+    label: 'Marketing',
+    discipline: 'Marketing · Social Growth & Content',
+    originalThought: 'Help me promote my hair business on Instagram.',
+    translation:
+      'An organic Instagram growth strategy structured around distinct content pillars, short-form Reel hook retention, clear profile positioning and a low-friction DM-to-booking conversion funnel.',
+    mappings: [
+      {
+        raw: 'promote my hair business',
+        translated: 'content pillars & organic conversion funnel',
+        category: 'domain',
+      },
+      {
+        raw: 'on Instagram',
+        translated: 'short-form Reel hook retention & profile positioning',
+        category: 'requirement',
+      },
+      {
+        raw: 'no paid budget mentioned',
+        translated: 'organic-first tactics before paid amplification',
+        category: 'constraint',
+      },
+    ],
+    destination: 'ChatGPT',
+    studioPresetId: 'instagram-hair-marketing',
+  },
+  {
+    id: 'nigeria-food-prices',
+    label: 'Research',
+    discipline: 'Research · Economic & Market Analysis',
+    originalThought:
+      'I want to understand why food prices keep increasing in Nigeria.',
+    translation:
+      'A structured economic breakdown separating cost-push inflation, FX pass-through on imported inputs, transport and insecurity disruptions, and post-harvest logistics losses driving sustained food price growth in Nigeria.',
+    mappings: [
+      {
+        raw: 'why food prices keep increasing',
+        translated: 'cost-push inflation & FX pass-through drivers',
+        category: 'domain',
+      },
+      {
+        raw: 'in Nigeria',
+        translated: 'country-specific transport, fuel & harvest constraints',
+        category: 'requirement',
+      },
+      {
+        raw: 'understand clearly',
+        translated: 'evidence-grounded structure over generic summaries',
+        category: 'constraint',
+      },
+    ],
+    destination: 'Claude',
+    studioPresetId: 'nigeria-food-prices',
+  },
 ];
 
 export const COMMUNICATION_GAPS: CommunicationGap[] = [
@@ -704,6 +759,173 @@ Diagnostic Decomposition:
         fromPhrase: 'when customers normally buy again',
         definition:
           'Expected elapsed interval between first purchase and repeat order.',
+      },
+    ],
+    recommendedDestination: 'Gemini',
+  },
+  {
+    id: 'instagram-hair-marketing',
+    title: 'Instagram growth plan for hair business',
+    originalRequest: 'Help me promote my hair business on Instagram.',
+    detectedDiscipline: 'Marketing',
+    secondaryContext: 'Social Growth · Organic Content Funnel',
+    interpretedObjective:
+      'Build a practical, repeatable Instagram promotion plan that turns views into genuine customer inquiries and bookings without relying on unconfirmed ad spend.',
+    quickInstruction:
+      'Create a concise, organic Instagram promotion plan for a hair business covering profile optimization, three weekly content pillars, short-form Reel hook ideas and a simple DM-to-order call to action.',
+    deepInstruction: `Develop a practical organic Instagram growth and conversion plan tailored for a hair business.
+
+Core Strategy:
+1. Profile Positioning — Clarify the niche, location/delivery coverage, proof highlights and a single clear booking or ordering CTA in the bio.
+2. Content Pillars — Rotate between educational care tips, transformation/result showcases and trust-building social proof so posts serve both discovery and conversion.
+3. Short-Form Reel Structure — Lead with a strong visual or problem-statement hook in the first 2 seconds to improve watch-time retention and reach.
+4. Conversion Funnel — Pair Stories and pinned posts with low-friction DM prompts that turn engaged viewers into inquiries without pushy sales language.
+
+Execution Rhythm:
+- Propose a realistic weekly posting schedule manageable for a small team or solo owner.
+- Separate immediate organic tactics from optional paid promotion tests.`,
+    requirements: [
+      'Promote a hair business specifically on Instagram',
+      'Provide practical content ideas and a clear posting cadence',
+      'Include simple ways to convert viewers into inquiries or sales',
+    ],
+    constraints: [
+      'Keep tactics organic-first since ad budget is unconfirmed',
+      'Maintain a realistic workload for a small business',
+    ],
+    assumptions: [
+      'Primary offer (salon services vs. wigs/extensions vs. hair-care products) is still open',
+      'Starting without paid advertising spend until organic posts validate demand',
+    ],
+    terminology: [
+      {
+        term: 'Content pillars',
+        fromPhrase: 'what to post about',
+        definition:
+          'Three to four repeating themes that balance discovery, education and sales.',
+      },
+      {
+        term: 'Hook retention',
+        fromPhrase: 'getting people to keep watching',
+        definition:
+          'Keeping viewers engaged past the opening 2–3 seconds of a Reel or video.',
+      },
+      {
+        term: 'Organic conversion funnel',
+        fromPhrase: 'turning followers into buyers',
+        definition:
+          'The natural path from discovering a post to checking the profile, messaging and purchasing.',
+      },
+    ],
+    recommendedDestination: 'ChatGPT',
+  },
+  {
+    id: 'nigeria-food-prices',
+    title: 'Nigeria food price inflation analysis',
+    originalRequest:
+      'I want to understand why food prices keep increasing in Nigeria.',
+    detectedDiscipline: 'Research',
+    secondaryContext: 'Macroeconomics · Agricultural Supply Chains',
+    interpretedObjective:
+      'Produce a clear, balanced research breakdown explaining the structural, macroeconomic and supply-chain drivers behind sustained food price increases in Nigeria.',
+    quickInstruction:
+      'Explain the main macroeconomic, agricultural and supply-chain factors driving persistent food price inflation in Nigeria, distinguishing short-term shocks from structural bottlenecks in plain language.',
+    deepInstruction: `Conduct a balanced, plain-language economic analysis of why food prices continue rising in Nigeria.
+
+Analytical Structure:
+1. Macroeconomic Drivers — Examine exchange-rate pass-through on imported fertilizers, machinery and processed staples alongside broad monetary inflation.
+2. Energy & Transport Costs — Trace how fuel subsidy adjustments and diesel costs compound farm-to-market haulage expenses.
+3. Supply-Side & Security Constraints — Cover rural insecurity affecting planting cycles, weather/climate variability and seasonal output gaps.
+4. Structural Supply-Chain Losses — Analyze storage shortages, cold-chain gaps and post-harvest spoilage that shrink marketable supply.
+
+Presentation Standards:
+- Distinguish clearly between structural long-term causes and recent policy or market shocks.
+- Flag areas where regional prices differ sharply across states or staple crops.`,
+    requirements: [
+      'Explain the core causes of rising food prices specifically in Nigeria',
+      'Balance macroeconomic drivers with practical on-the-ground supply factors',
+    ],
+    constraints: [
+      'Remain neutral, evidence-grounded and easy for a non-economist to follow',
+      'Avoid attributing the entire trend to a single factor',
+    ],
+    assumptions: [
+      'Covering recent multi-year trends across general staples rather than one specific crop',
+      'Written for informed general comprehension rather than academic econometrics',
+    ],
+    terminology: [
+      {
+        term: 'Cost-push inflation',
+        fromPhrase: 'things cost more to produce and move',
+        definition:
+          'Price increases triggered by rising production inputs like fuel, fertilizer and labor.',
+      },
+      {
+        term: 'FX pass-through',
+        fromPhrase: 'weak currency making food expensive',
+        definition:
+          'How exchange-rate depreciation raises local prices for imported inputs and staples.',
+      },
+      {
+        term: 'Post-harvest logistics loss',
+        fromPhrase: 'food spoiling before reaching the market',
+        definition:
+          'Crop loss during storage and transport that reduces supply and pushes retail prices up.',
+      },
+    ],
+    recommendedDestination: 'Claude',
+  },
+  {
+    id: 'calculus-beginner',
+    title: 'Beginner guide to calculus',
+    originalRequest: "Explain calculus to me like I'm a beginner.",
+    detectedDiscipline: 'Education',
+    secondaryContext: 'Mathematics · Conceptual Intuition',
+    interpretedObjective:
+      'Build genuine intuition for what calculus is really about before introducing equations, symbols or memorization rules.',
+    quickInstruction:
+      'Explain the core ideas of calculus for a complete beginner using everyday analogies to introduce limits, derivatives and integrals without heavy notation or proofs.',
+    deepInstruction: `Teach the foundational intuition of calculus to someone encountering it for the first time.
+
+Teaching Sequence:
+1. Why Calculus Exists — Contrast static arithmetic with problems involving continuous motion and change.
+2. Derivatives as Instantaneous Rate of Change — Use a familiar analogy (a car speedometer vs. average trip speed) before showing slope notation.
+3. Integrals as Accumulation — Explain adding up infinitely thin slices (like distance traveled from a changing speed curve).
+4. Intuitive Limits & Connection — Show how zooming in closely makes curved change look straight, and briefly connect derivatives and integrals as reverse operations.
+
+Pedagogical Check:
+- Keep symbols minimal until the plain-language idea clicks.
+- End with 2 short intuition check questions the reader can answer mentally.`,
+    requirements: [
+      'Explain the core concepts of calculus accurately',
+      'Keep the tone and pacing approachable for a complete beginner',
+    ],
+    constraints: [
+      'No heavy formal proofs or unexplained jargon upfront',
+      'Anchor concepts in concrete everyday analogies first',
+    ],
+    assumptions: [
+      'Reader is comfortable with basic algebra and everyday graphs (unconfirmed)',
+      'Goal is conceptual understanding rather than exam-specific problem drilling',
+    ],
+    terminology: [
+      {
+        term: 'Instantaneous rate of change',
+        fromPhrase: 'how fast something changes right now',
+        definition:
+          'What a derivative measures — the exact speed or slope at a single moment.',
+      },
+      {
+        term: 'Accumulation (integral)',
+        fromPhrase: 'adding everything up over time',
+        definition:
+          'Total built up from continuously changing pieces, like total distance from speed.',
+      },
+      {
+        term: 'Intuitive limit',
+        fromPhrase: 'zooming in closer and closer',
+        definition:
+          'The value a process approaches smoothly as steps get infinitely small.',
       },
     ],
     recommendedDestination: 'Gemini',

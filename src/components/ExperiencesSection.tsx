@@ -112,7 +112,7 @@ export function ExperiencesSection({
               <div className="mt-8 pt-6 border-t border-obsidian/10 dark:border-parchment/10 space-y-4">
                 <div>
                   <p className="font-mono text-[11px] text-ash-muted dark:text-ash-soft mb-1.5">
-                    Input
+                    01 · Input
                   </p>
                   <p className="text-sm italic text-ash-muted dark:text-ash-soft">
                     “Check if we have enough cash to hire three engineers before
@@ -120,9 +120,38 @@ export function ExperiencesSection({
                   </p>
                 </div>
 
+                {/* Visible follow-up clarification step */}
+                <div className="p-4 border border-sage-deep/25 dark:border-sage/30 bg-sage/[0.06] dark:bg-sage/[0.05] space-y-2.5">
+                  <p className="font-mono text-[11px] text-sage-deep dark:text-sage">
+                    02 · Follow-up questions INCANT asks
+                  </p>
+                  <div className="space-y-2 text-xs sm:text-[13px] leading-snug text-obsidian/88 dark:text-parchment/88">
+                    <p>
+                      <span className="font-mono text-[11px] text-ash-muted dark:text-ash-soft mr-1.5">
+                        Q1:
+                      </span>
+                      Are these 3 hires net-new headcount or replacing
+                      contractors?{' '}
+                      <span className="font-mono text-[11px] text-sage-deep dark:text-sage">
+                        → Net-new full-time hires
+                      </span>
+                    </p>
+                    <p>
+                      <span className="font-mono text-[11px] text-ash-muted dark:text-ash-soft mr-1.5">
+                        Q2:
+                      </span>
+                      Should the forecast include a conservative downside
+                      revenue case?{' '}
+                      <span className="font-mono text-[11px] text-sage-deep dark:text-sage">
+                        → Base + downside scenarios
+                      </span>
+                    </p>
+                  </div>
+                </div>
+
                 <div className="p-5 border border-obsidian/12 dark:border-parchment/12 bg-parchment dark:bg-obsidian font-mono text-xs sm:text-[13px] leading-[1.75] text-obsidian dark:text-parchment space-y-2.5">
                   <p className="text-ash-muted dark:text-ash-soft">
-                    Deep specification excerpt · Runway Sensitivity Model
+                    03 · Deep specification excerpt · Runway Sensitivity Model
                   </p>
                   <p>
                     Construct an 18-month cash-runway forecast incorporating

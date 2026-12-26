@@ -1,6 +1,6 @@
 {
-  "runId": "deterministic-all-1797943530239",
-  "timestamp": "2026-12-22T12:45:30.239Z",
+  "runId": "deterministic-all-1798282239927",
+  "timestamp": "2026-12-26T10:50:39.927Z",
   "runType": "deterministic",
   "subset": "all",
   "model": "deterministic-stub",
@@ -76,7 +76,7 @@
         "output_format"
       ],
       "adaptationApplied": false,
-      "durationMs": 15
+      "durationMs": 16
     },
     {
       "fixtureId": "core-student-budgeting",
@@ -418,7 +418,7 @@
         "output_format"
       ],
       "adaptationApplied": false,
-      "durationMs": 0
+      "durationMs": 1
     },
     {
       "fixtureId": "core-sales-data-analysis",
@@ -554,7 +554,7 @@
         "output_format"
       ],
       "adaptationApplied": false,
-      "durationMs": 0
+      "durationMs": 1
     },
     {
       "fixtureId": "core-small-bakery",
@@ -690,7 +690,7 @@
         "output_format"
       ],
       "adaptationApplied": false,
-      "durationMs": 1
+      "durationMs": 0
     },
     {
       "fixtureId": "adv-keyword-overlap-req-assumption",
@@ -759,7 +759,7 @@
         "output_format"
       ],
       "adaptationApplied": false,
-      "durationMs": 1
+      "durationMs": 0
     },
     {
       "fixtureId": "adv-recommendation-resembles-req",
@@ -964,7 +964,7 @@
         "output_format"
       ],
       "adaptationApplied": false,
-      "durationMs": 0
+      "durationMs": 1
     },
     {
       "fixtureId": "adv-explicit-tech-stack",
@@ -1236,7 +1236,7 @@
         "output_format"
       ],
       "adaptationApplied": false,
-      "durationMs": 0
+      "durationMs": 1
     },
     {
       "fixtureId": "adv-detailed-low-ambiguity",
@@ -1372,7 +1372,7 @@
         "output_format"
       ],
       "adaptationApplied": false,
-      "durationMs": 1
+      "durationMs": 0
     }
   ],
   "matrix": [
